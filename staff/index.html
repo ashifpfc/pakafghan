@@ -106,6 +106,9 @@ legend{font-weight:700;padding:0 0 4px}
 #install{max-width:420px;width:calc(100% - 32px);margin:0 auto 28px;text-align:center}
 #install button{width:100%;background:var(--lapis);border-color:var(--lapis);color:#fff}
 #install p{margin:0}
+#bill .pays{display:grid;gap:8px;margin:14px 0}#bill .pays label{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px;border:1px solid #9fb1c8;border-radius:10px;font-weight:700}#bill .pays input{width:22px;height:22px;margin:0}#bill .due{font-size:1.35rem;font-weight:800}#bill .main{width:100%;margin-top:14px}#bill #changeDue{font-weight:700;min-height:1.5em;margin:8px 0 0}
+#slip .two b{white-space:nowrap}#slip .two.sum{font-size:16px}#slip.w58 .two.sum{font-size:14px}#slip.w58 .t{font-size:13px}#slip .t{font-size:16px;font-weight:700}#slip .g{display:grid;grid-template-columns:1fr 9mm 14mm 16mm;column-gap:1mm}#slip .g>*{text-align:right}#slip .g>:first-child{text-align:left}#slip .g .nm{grid-column:1/-1;text-align:left;font-weight:700;margin-top:1.5mm}#slip.w58 .g{grid-template-columns:1fr 7mm 11mm 13mm}#slip .g.hd{border-bottom:2px solid #000;font-weight:700;padding-bottom:1mm}
+#slip svg{display:block;width:30mm;height:30mm;margin:1mm auto}#slip svg path{stroke:#000}#slip .set{text-align:center;font-weight:700;margin:1mm 0}
 #paper{margin:18px 0;color:var(--ink)}#paper select{width:auto;min-height:44px;margin-left:8px;padding:8px 12px;font:inherit;border:1px solid #9fb1c8;border-radius:10px;background:#fff}
 #slip{display:none;position:absolute;left:0;top:0;background:#fff;color:#000;font:13px/1.35 Arial,Helvetica,sans-serif;padding:2mm 3mm 4mm}
 #slip.measure{display:block;visibility:hidden}
@@ -122,14 +125,14 @@ legend{font-weight:700;padding:0 0 4px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><img class="badge" id="badge" alt="" src="../logo.png"><div><h1>Pak Afghan - Staff Orders</h1><small id="who">Version 1.8.0</small></div></div><button id="logout" hidden>Log out</button></div></header>
+<header><div class="wrap"><div class="brand"><img class="badge" id="badge" alt="" src="../logo.png"><div><h1>Pak Afghan - Staff Orders</h1><small id="who">Version 1.9.0</small></div></div><button id="logout" hidden>Log out</button></div></header>
 <form id="login"><img class="big" id="big" alt="Pak Afghan logo"><h2>Staff login</h2>
 <label>Your name<input id="staffName" maxlength="40" autocomplete="name"></label>
 <label>Staff PIN<input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
 <p class="err" id="loginErr" role="alert"></p><button class="main" id="loginBtn">Log in</button>
 </form>
 
-<div id="slip"></div>
+<dialog id="bill" aria-labelledby="billTitle"><form id="billForm" novalidate><div class="row"><h2 id="billTitle">Print bill</h2><button type="button" id="billClose">Close</button></div><div id="billNo"></div><div class="due" id="billDue"></div><div class="pays"><label><input type="radio" name="way" value="Cash">Cash</label><label><input type="radio" name="way" value="Card">Card</label><label><input type="radio" name="way" value=""><span id="asIs">Not paid yet</span></label></div><div id="cashBox"><label>Cash received (AED)<input id="cashIn" type="number" inputmode="decimal" min="0" step="any"></label><p id="changeDue" role="status"></p></div><p class="err" id="billErr" role="alert"></p><button class="main" id="billGo">Print bill</button></form></dialog><div id="slip"></div>
 <style id="page"></style>
 <div id="install" hidden><button type="button" id="installBtn" hidden>Install this app</button><p id="installHelp"></p></div>
 
@@ -165,7 +168,7 @@ legend{font-weight:700;padding:0 0 4px}
 
 <script>
 window.onerror = function (m) { warn('Page error: ' + m); };
-var VERSION = '1.8.0';
+var VERSION = '1.9.0';
 var token = '', staff = '', orders = [], drivers = [], menu = [], area = 'orders', tab = 'Active', known = null, busy = {}, timer = null, audio = null;
 var pics = {}, editing = null, shot = null, saving = false, reading = 0, frame = 0;
 var TABS = ['Active', 'Pending', 'In Progress', 'Ready', 'Delivered', 'Cancelled'];
@@ -338,7 +341,8 @@ o.lines.map(function (l) { return '<li><b>' + l.qty + ' x</b> ' + esc(l.name) + 
 '<div class="acts">' + (next ? act('Status', next[0], next[1], 'main') : '') +
 (o.status === 'Cancelled' ? '' : act('Payment', paid ? 'Unpaid' : 'Paid', paid ? 'Set as unpaid' : 'Mark paid')) +
 (next ? act('Status', 'Cancelled', 'Cancel order') : act('Status', 'Pending', 'Reopen')) +
-'<button data-slip="' + esc(o.no) + '">Print slip</button>' + '</div></article>';
+'<button data-slip="' + esc(o.no) + '">Print slip</button>' +
+(o.status === 'Cancelled' ? '' : '<button data-bill="' + esc(o.no) + '"' + off + '>Print bill</button>') + '</div></article>';
 }
 
 /* Counter slip on a receipt printer. The page is as wide as the paper roll and as long as the slip. */
@@ -359,6 +363,11 @@ function slip(o) {
     o.lines.map(function (l) { return '<div class="two item"><span>' + l.qty + ' x ' + esc(l.name) + '</span><span>' + money(l.qty * l.price) + '</span></div>'; }).join('') +
     (o.fee ? '<div class="two item"><span>Delivery fee</span><span>' + money(o.fee) + '</span></div>' : '') +
     '<hr><div class="two sum"><span>TOTAL</span><span>' + money(o.total) + '</span></div><hr><p>Thank you</p>';
+  sheet();
+}
+/* Prints what is in the slip box, on a page that fits it. */
+function sheet() {
+  var box = el('slip');
   box.style.width = paper + 'mm';
   box.className = (paper === 58 ? 'w58 ' : '') + 'measure';
   var tall = Math.max(paper + 1, Math.ceil(box.offsetHeight * 25.4 / 96) + 2);
@@ -366,6 +375,67 @@ function slip(o) {
   el('page').textContent = '@page{size:' + paper + 'mm ' + tall + 'mm;margin:0}';
   print();
 }
+/* Bill with VAT. The server gives the bill number once; printing again keeps the same number. */
+var billing = null, QR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" class="segno"><path class="qrline" stroke="#0e2058" d="M1 1.5h7m1 0h2m1 0h2m1 0h1m1 0h3m3 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m4 0h3m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h7m3 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m7 0h5m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h2m10 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h2m1 0h2m3 0h3m-21 1h1m2 0h8m1 0h2m1 0h3m3 0h1m2 0h1m1 0h3m-29 1h1m3 0h2m2 0h1m2 0h5m1 0h3m3 0h2m1 0h2m-28 1h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m-25 1h3m2 0h1m1 0h5m2 0h2m2 0h1m2 0h1m1 0h1m2 0h1m-29 1h2m1 0h1m1 0h3m2 0h1m2 0h1m2 0h1m2 0h1m2 0h2m4 0h1m-29 1h4m1 0h1m3 0h1m2 0h7m2 0h8m-29 1h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m-27 1h1m1 0h1m2 0h6m2 0h1m4 0h1m1 0h1m3 0h1m1 0h1m-27 1h2m1 0h5m2 0h1m1 0h2m2 0h3m2 0h1m1 0h1m-26 1h5m3 0h2m2 0h4m2 0h3m3 0h1m1 0h2m-28 1h4m2 0h1m1 0h1m6 0h2m2 0h1m2 0h1m2 0h1m2 0h1m-29 1h3m2 0h1m2 0h1m1 0h1m3 0h3m5 0h1m1 0h3m-27 1h2m2 0h3m1 0h1m1 0h2m1 0h5m1 0h9m-20 1h1m3 0h1m1 0h2m4 0h1m3 0h2m-26 1h7m1 0h2m1 0h1m2 0h7m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h2m4 0h1m1 0h5m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h4m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h2m1 0h2m1 0h1m1 0h1m4 0h1m-29 1h1m1 0h3m1 0h1m4 0h3m1 0h1m2 0h1m1 0h2m1 0h2m1 0h3m-29 1h1m5 0h1m2 0h2m1 0h5m5 0h5m1 0h1m-29 1h7m1 0h2m3 0h2m5 0h1m1 0h3"/></svg>';
+function money2(v) { return Number(v || 0).toFixed(2); }
+function printBill(o, d) {
+  var total = o.total, tax = d.vat ? Math.round(total * d.vat / (100 + d.vat) * 100) / 100 : 0;
+  function two(a, ar, b, cls) { return '<div class="two ' + (cls || '') + '"><span>' + a + (ar ? ' / <bdi>' + ar + '</bdi>' : '') + '</span><b>' + b + '</b></div>'; }
+  function aed2(v) { return 'AED ' + money2(v); }
+  function row(n, name, arabic, qty, price) {
+    return '<div class="g"><span class="nm">' + n + '. ' + esc(name) + (arabic ? ' / <bdi>' + esc(arabic) + '</bdi>' : '') + '</span><span></span><span>' + qty + '</span><span>' + money2(price) + '</span><span>' + money2(qty * price) + '</span></div>';
+  }
+  var items = o.lines.map(function (l, i) { return row(i + 1, l.name, d.arabic[l.id], l.qty, l.price); });
+  if (o.fee) items.push(row(items.length + 1, 'Delivery fee', 'رسوم التوصيل', 1, o.fee));
+  el('slip').innerHTML = '<h1>' + esc(d.name) + '</h1><p>' + esc(d.address) + '</p>' + (d.arabicAddress ? '<p dir="rtl">' + esc(d.arabicAddress) + '</p>' : '') +
+    (d.trn ? '<p>TRN / <bdi>الرقم الضريبي</bdi>: ' + esc(d.trn) + '</p>' : '') + '<p>Tel / <bdi>هاتف</bdi>: <bdi>' + esc(d.phone) + '</bdi></p><hr>' +
+    '<p class="t">' + (d.trn ? 'TAX INVOICE / <bdi>فاتورة ضريبية</bdi>' : 'BILL / <bdi>فاتورة</bdi>') + '</p><p>Invoice No / <bdi>رقم الفاتورة</bdi>: <b>' + esc(d.no) + '</b></p><p>' + esc(d.date) + '</p>' +
+    '<p>Order ' + esc(o.no) + ', ' + esc(o.type.toUpperCase()) + (o.type === 'Dine In' && o.address ? ', Table ' + esc(o.address) : '') + '</p><hr>' +
+    '<div class="g hd"><span>Item</span><span>Qty</span><span>Price</span><span>Amount</span></div>' + items.join('') + '<hr>' +
+    (tax ? two('Taxable Amount', 'المبلغ الخاضع للضريبة', aed2(total - tax)) + two('VAT ' + d.vat + '% (included)', 'ضريبة القيمة المضافة', aed2(tax)) : '') +
+    two('Grand Total', 'الإجمالي', aed2(total), 'sum') + '<hr>' +
+    (!d.paid ? '<p class="pay">NOT PAID / <bdi>غير مدفوع</bdi></p>' : d.method === 'Cash' ? two('Payment', 'طريقة الدفع', 'Cash / <bdi>نقداً</bdi>') + two('Cash Received', 'المبلغ المستلم', aed2(d.cash)) + two('Change', 'الباقي', aed2(d.cash - total)) :
+      d.method === 'Card' ? two('Payment', 'طريقة الدفع', 'Card / <bdi>بطاقة</bdi>') : '<p class="pay">PAID / <bdi>مدفوع</bdi></p>') +
+    '<hr><p>Thank you, visit again!</p><p dir="rtl">شكراً لزيارتكم</p>' + QR + '<p>Scan to see our menu</p>';
+  sheet();
+}
+function billWay() { var x = document.querySelector('#bill [name=way]:checked'); return x ? x.value : ''; }
+function billShow() {
+  var cash = billWay() === 'Cash', got = Number(el('cashIn').value), left = Math.round((got - billing.total) * 100) / 100;
+  el('cashBox').hidden = !cash;
+  el('changeDue').textContent = !cash || !el('cashIn').value ? '' : left < 0 ? 'AED ' + money2(-left) + ' short' : 'Change: AED ' + money2(left);
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-bill]');
+  billing = b ? orders.filter(function (x) { return x.no === b.dataset.bill; })[0] : billing;
+  if (!b || !billing) return;
+  var paid = billing.payment === 'Paid';
+  el('billNo').textContent = billing.no;
+  el('billDue').textContent = 'AED ' + money2(billing.total);
+  el('asIs').textContent = paid ? 'Already paid' : 'Not paid yet';
+  document.querySelector('#bill [value="' + (paid ? '' : 'Cash') + '"]').checked = true;
+  el('cashIn').value = '';
+  el('billErr').textContent = '';
+  billShow();
+  el('bill').showModal();
+});
+el('bill').addEventListener('input', function () { el('billErr').textContent = ''; billShow(); });
+el('billClose').addEventListener('click', function () { el('bill').close(); });
+el('billForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var o = billing, way = billWay(), go = el('billGo');
+  if (go.disabled) return;
+  if (way === 'Cash' && !(Number(el('cashIn').value) >= o.total)) { el('billErr').textContent = 'Enter the cash received, AED ' + money2(o.total) + ' or more.'; return; }
+  go.disabled = true;
+  el('billErr').textContent = '';
+  call('makeBill', [token, o.no, way, way === 'Cash' ? Number(el('cashIn').value) : ''], function (d) {
+    go.disabled = false;
+    el('bill').close();
+    orders.forEach(function (x) { if (x.no === o.no && d.paid) x.payment = 'Paid'; });
+    draw();
+    printBill(o, d);
+  }, function (m) { go.disabled = false; el('billErr').textContent = m; });
+});
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-slip]');
   var o = b && orders.filter(function (x) { return x.no === b.dataset.slip; })[0];
