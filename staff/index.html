@@ -122,24 +122,39 @@ legend{font-weight:700;padding:0 0 4px}
 #slip .sum{font-size:18px;font-weight:700}#slip .txt{text-align:left;overflow-wrap:anywhere}
 #slip.w58{font-size:11px;padding:0 1.5mm 1mm}#slip.w58 h1{font-size:14px}#slip.w58 .item{font-size:12px}#slip.w58 .pay{font-size:13px}#slip.w58 .sum{font-size:15px}
 @media print{html,body{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important}body>*:not(#slip){display:none!important}#slip{display:block!important;position:static}}
+#work{display:block;width:100%;height:50px;margin-top:4px;padding:0 12px;font:inherit;border:1px solid #9fb0c6;border-radius:10px;background:#fff}
+#areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}#areas button{padding:0 6px}
+.wide{width:100%;min-height:56px;font-size:19px}.grp{margin:22px 0 10px;font-size:22px}.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));align-items:start}.none2{margin:0;padding:14px 0}
+.tick .where{font-size:24px;font-weight:800;overflow-wrap:anywhere}.tick.green{background:#e3f4ea}.tag.On{background:#c9ecee}#kitchenArea .tick ul{font-size:24px}#kitchenArea .note{font-size:20px}
+.collect{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fff0cc;font-weight:800;font-size:20px}.collect.ok{background:#e3f4ea}#takeDone{margin:10px 0 0;font-weight:700;color:var(--good)}#takeDone:empty{display:none}
+#take .pays,#finish .pays{display:grid;gap:8px;margin:14px 0}#take .pays label,#finish .pays label{display:flex;align-items:center;gap:10px;min-height:48px;margin:0;padding:6px 14px;border:1px solid #9fb1c8;border-radius:10px;font-weight:700}#take .pays input,#finish .pays input{width:22px;height:22px;margin:0;flex:none}#take .three{grid-template-columns:repeat(3,1fr)}#take .three label{padding:6px 8px;gap:6px}
+#finish .wide{margin-top:14px}#gotLeft{font-weight:700;min-height:1.5em;margin:6px 0 0}
+.pickRow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.qty{display:flex;align-items:center;gap:12px;font-size:19px;flex:none}.qty button{width:48px;padding:0;font-size:24px}#takeDishes{margin:10px 0}
+#take .stick{position:sticky;bottom:-20px;margin:12px -18px -20px;padding:10px 18px 16px;background:#fff;border-top:1px solid var(--line)}#take .stick p{margin:0 0 8px}#take .stick p:empty{display:none}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><img class="badge" id="badge" alt="" src="../logo.png"><div><h1>Pak Afghan - Staff Orders</h1><small id="who">Version 2.0.0</small></div></div><button id="logout" hidden>Log out</button></div></header>
+<header><div class="wrap"><div class="brand"><img class="badge" id="badge" alt="" src="../logo.png"><div><h1>Pak Afghan - Staff Orders</h1><small id="who">Version 2.1.0</small></div></div><button id="logout" hidden>Log out</button></div></header>
 <form id="login"><img class="big" id="big" alt="Pak Afghan logo"><h2>Staff login</h2>
 <label>Your name<input id="staffName" maxlength="40" autocomplete="name"></label>
 <label>Staff or owner PIN<input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+<label>Your work<select id="work"><option value="counter">Counter or owner</option><option value="waiter">Waiter</option><option value="kitchen">Kitchen</option><option value="delivery">Delivery</option></select></label>
 <p class="err" id="loginErr" role="alert"></p><button class="main" id="loginBtn">Log in</button>
 </form>
 
+<dialog id="take" aria-labelledby="takeTitle"><form id="takeForm" novalidate><div class="row"><h2 id="takeTitle">New order</h2><button type="button" id="takeClose">Close</button></div><div class="pays three"><label><input type="radio" name="ttype" value="Dine In" checked>Dine In</label><label><input type="radio" name="ttype" value="Pick Up">Pick Up</label><label><input type="radio" name="ttype" value="Delivery">Delivery</label></div><label id="tableBox">Table number<input id="tableNo" maxlength="20" autocomplete="off"></label><label id="addrBox">Delivery address (building, flat, street)<input id="taddr" maxlength="250" autocomplete="off"></label><label id="tphoneBox"><span id="tphoneText">Mobile number</span><input id="tphone" type="tel" maxlength="20" autocomplete="off"></label><label>Search dishes<input id="takeSearch" type="search"></label><div id="takeDishes"></div><label>Notes for the kitchen (optional)<input id="tnotes" maxlength="250" autocomplete="off"></label><div class="stick"><p class="err" id="takeErr" role="alert"></p><button class="main wide" id="takeGo">Send to kitchen</button></div></form></dialog>
+<dialog id="finish" aria-labelledby="finishTitle"><form id="finishForm" novalidate><div class="row"><h2 id="finishTitle">Confirm delivery</h2><button type="button" id="finishClose">Close</button></div><div id="finishInfo"></div><div class="pays"><label><input type="radio" name="how" value="Cash">Cash</label><label><input type="radio" name="how" value="Card">Card</label><label><input type="radio" name="how" value="Not paid">Not paid</label><label><input type="radio" name="how" value="Paid">Already paid</label></div><div id="gotBox"><label>Cash received (AED)<input id="gotCash" type="number" inputmode="decimal" min="0" step="any"></label><p id="gotLeft" role="status"></p></div><label><span id="noteText">Delivery note (optional)</span><input id="gotNote" maxlength="250" autocomplete="off"></label><p class="err" id="finishErr" role="alert"></p><button class="main wide" id="finishGo">Confirm delivered</button></form></dialog>
 <dialog id="bill" aria-labelledby="billTitle"><form id="billForm" novalidate><div class="row"><h2 id="billTitle">Print bill</h2><button type="button" id="billClose">Close</button></div><div id="billNo"></div><div class="due" id="billDue"></div><div class="pays"><label><input type="radio" name="way" value="Cash">Cash</label><label><input type="radio" name="way" value="Card">Card</label><label><input type="radio" name="way" value=""><span id="asIs">Not paid yet</span></label></div><div id="cashBox"><label>Cash received (AED)<input id="cashIn" type="number" inputmode="decimal" min="0" step="any"></label><p id="changeDue" role="status"></p></div><p class="err" id="billErr" role="alert"></p><button class="main" id="billGo">Print bill</button></form></dialog><div id="slip"></div>
 <style id="page"></style>
 <div id="install" hidden><button type="button" id="installBtn" hidden>Install this app</button><p id="installHelp"></p></div>
 
 <div id="app" class="wrap" hidden>
-<div id="areas"><button data-area="orders">Orders</button><button data-area="food">Food</button><button data-area="sales">Sales</button></div>
+<div id="areas"><button data-area="orders">Orders</button><button data-area="take">Waiter</button><button data-area="kitchen">Kitchen</button><button data-area="delivery">Delivery</button><button data-area="food">Food</button><button data-area="sales">Sales</button></div>
 <div class="err" id="alert" role="alert" hidden></div>
 <section id="ordersArea"><div class="tabs" id="tabs"></div><div id="orders"><p class="msg">Loading orders...</p></div><label id="paper">Slip paper<select id="paperSize"><option value="80">80 mm (wide)</option><option value="58">58 mm (narrow)</option></select></label></section>
+<section id="takeArea" hidden><button class="main wide" id="takeNew">New order</button><p id="takeDone" role="status"></p><div id="takeList"><p class="msg">Loading orders...</p></div></section>
+<section id="kitchenArea" hidden><div id="kitchenList"><p class="msg">Loading orders...</p></div></section>
+<section id="deliveryArea" hidden><div id="deliveryList"><p class="msg">Loading orders...</p></div></section>
 <section id="foodArea" hidden>
 <div class="foodTop"><input id="foodSearch" type="search" placeholder="Search dishes" aria-label="Search dishes"><button class="main" id="newDish">Add dish</button></div>
 <div id="foodCount"></div><div id="foodList"></div>
@@ -168,11 +183,11 @@ legend{font-weight:700;padding:0 0 4px}
 
 <script>
 window.onerror = function (m) { warn('Page error: ' + m); };
-var VERSION = '2.0.0';
+var VERSION = '2.1.0';
 var token = '', staff = '', orders = [], drivers = [], menu = [], area = 'orders', tab = 'Active', known = null, busy = {}, timer = null, audio = null;
 var pics = {}, editing = null, shot = null, saving = false, reading = 0, frame = 0;
-var TABS = ['Active', 'Pending', 'In Progress', 'Ready', 'Delivered', 'Cancelled'];
-var NEXT = { 'Pending': ['In Progress', 'Start cooking'], 'In Progress': ['Ready', 'Mark ready'], 'Ready': ['Delivered', 'Mark delivered'] };
+var TABS = ['Active', 'Pending', 'In Progress', 'Ready', 'On The Way', 'Delivered', 'Cancelled'];
+var NEXT = { 'Pending': ['In Progress', 'Send to kitchen'], 'In Progress': ['Ready', 'Mark ready'], 'Ready': ['Delivered', 'Mark delivered'], 'On The Way': ['Delivered', 'Mark delivered'] };
 var CATS = ['Special Dishes', 'Breakfast', 'Lunch', 'Dinner'];
 
 function el(id) { return document.getElementById(id); }
@@ -209,13 +224,14 @@ clearInterval(timer);
 keep(null);
 token = ''; known = null; orders = []; busy = {}; saving = false;
 if (el('dish').open) el('dish').close();
-el('app').hidden = true; el('logout').hidden = true; el('login').hidden = false; showInstall();
+el('app').hidden = true; el('logout').hidden = true; el('login').hidden = false; ['take', 'finish', 'bill'].forEach(function (d) { if (el(d).open) el(d).close(); }); taking = {}; takeBusy = false; el('finishGo').disabled = false; showInstall();
 el('pin').value = '';
 el('who').textContent = 'Version ' + VERSION;
 el('loginErr').textContent = message || '';
 }
 
 function login() {
+setWork(el('work').value);
 el('loginBtn').disabled = true;
 el('loginErr').textContent = '';
 call('staffLogin', [el('staffName').value, el('pin').value], function (r) {
@@ -232,12 +248,10 @@ el('loginErr').textContent = m;
 var owner = false;
 function setOwner(yes) {
   owner = !!yes;
-  document.querySelector('[data-area=sales]').hidden = !owner;
-  if (!owner && area === 'sales') area = 'orders';
-  el('who').textContent = staff + (owner ? ' (owner)' : '') + ', version ' + VERSION;
+  el('who').textContent = staff + (owner && work === 'counter' ? ' (owner)' : ', ' + WORK_NAMES[work]) + ', version ' + VERSION;
 }
 function start(newToken, name, isOwner) {
-  token = newToken; staff = name; area = 'orders';
+  token = newToken; staff = name; area = WORKS[work][0]; seen = null; awake();
   el('from').value = ''; el('reportBody').innerHTML = '';
   el('login').hidden = true; el('app').hidden = false; el('logout').hidden = false;
   setOwner(isOwner);
@@ -287,7 +301,7 @@ o.start(audio.currentTime + t); o.stop(audio.currentTime + t + 0.2);
 });
 }
 
-function refresh() {
+function refresh(after) {
 if (!token) return;
 var mine = token;
 call('getOrders', [token], function (data) {
@@ -298,23 +312,25 @@ drivers = data.drivers;
 /* While a change is being saved, the older list from the server must not undo it on screen. */
 if (!Object.keys(busy).length) { menu = data.menu; orders = list; }
 list.forEach(function (o) { ids[o.no] = 1; });
-if (known && list.some(function (o) { return !known[o.no]; })) beep();
+ring(list);
 known = ids;
 warn('');
 draw();
+if (typeof after === 'function') after();
 }, warn);
 }
 
 function inTab(o, t) { return t === 'Active' ? !!NEXT[o.status] : o.status === t; }
 
 function draw() {
+drawStations();
 document.querySelectorAll('[data-area]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.area === area); });
-['orders', 'food', 'sales'].forEach(function (a) { el(a + 'Area').hidden = a !== area; });
+['orders', 'take', 'kitchen', 'delivery', 'food', 'sales'].forEach(function (a) { el(a + 'Area').hidden = a !== area; });
 if (area === 'food') drawFood();
 if (area !== 'orders') return;
 el('tabs').innerHTML = TABS.map(function (t) {
 var n = orders.filter(function (o) { return inTab(o, t); }).length;
-return '<button data-tab="' + t + '" aria-pressed="' + (t === tab) + '">' + t + ' (' + n + ')</button>';
+return '<button data-tab="' + t + '" aria-pressed="' + (t === tab) + '">' + label(t) + ' (' + n + ')</button>';
 }).join('');
 if (!known) return;
 el('orders').innerHTML = orders.filter(function (o) { return inTab(o, tab); }).map(card).join('') ||
@@ -339,11 +355,11 @@ var off = busy[o.no] ? ' disabled' : '', next = NEXT[o.status], paid = o.payment
 function act(field, value, text, cls) {
 return '<button class="' + (cls || '') + '" data-no="' + esc(o.no) + '" data-field="' + field + '" data-value="' + value + '"' + off + '>' + text + '</button>';
 }
-return '<article class="card"><div class="row"><span class="no">' + esc(o.no) + '</span><span class="tag ' + esc(o.status) + '">' + esc(o.status) + '</span></div>' +
+return '<article class="card"><div class="row"><span class="no">' + esc(o.no) + '</span><span class="tag ' + esc(o.status) + '">' + esc(label(o.status)) + '</span></div>' +
 '<div>' + esc(o.time) + ', <b>' + esc(o.type) + '</b></div><ul>' +
 o.lines.map(function (l) { return '<li><b>' + l.qty + ' x</b> ' + esc(l.name) + '</li>'; }).join('') + '</ul>' +
 (o.notes ? '<div class="note"><b>Note:</b> ' + esc(o.notes) + '</div>' : '') +
-(named(o) ? '<div>' + esc(o.name) + '</div>' : '') + '<a href="tel:' + esc(o.phone) + '">Call ' + esc(o.phone) + '</a>' +
+(named(o) ? '<div>' + esc(o.name) + '</div>' : '') + callLink(o) +
 (o.address ? '<div>' + (o.type === 'Dine In' ? 'Table: ' : 'Address: ') + esc(o.address) + '</div>' : '') +
 (o.location.indexOf('https:') === 0 ? '<a class="map" target="_blank" rel="noopener" href="' + esc(o.location) + '">Open map</a>' : '') + driverLinks(o) +
 '<div class="row"><span class="total">' + aed(o.total) + '</span><span class="tag ' + esc(o.payment) + '">' + esc(o.payment) + '</span></div>' +
@@ -368,7 +384,7 @@ function slip(o) {
   var box = el('slip');
   box.innerHTML = '<h1>Pak Afghan Restaurant</h1><p>COUNTER ORDER SLIP</p><p class="big">#' + esc(o.no.split('-').pop()) + '</p><p>' + esc(o.no) + '</p><hr>' +
     two('Type', o.type.toUpperCase()) + two('Time', t[0] + ', ' + clock) + two('Staff', staff) + two('Station', 'MAIN COUNTER') +
-    (o.type === 'Dine In' && o.address ? two('Table', o.address) : '') + (named(o) ? two('Customer', o.name) : '') + two('Phone', o.phone) + '<hr>' +
+    (o.type === 'Dine In' && o.address ? two('Table', o.address) : '') + (named(o) ? two('Customer', o.name) : '') + (o.phone ? two('Phone', o.phone) : '') + '<hr>' +
     (o.type === 'Delivery' && o.address ? '<p class="txt"><b>Address:</b> ' + esc(o.address) + '</p>' : '') +
     (o.notes ? '<p class="txt"><b>Note:</b> ' + esc(o.notes) + '</p>' : '') +
     '<p class="pay">' + (o.status === 'Cancelled' ? 'CANCELLED' : o.payment === 'Paid' ? 'PAID' : 'AWAITING PAYMENT') + '</p>' +
@@ -756,6 +772,163 @@ paint();
 });
 el('login').addEventListener('submit', function (e) { e.preventDefault(); login(); });
 el('dishForm').addEventListener('submit', function (e) { e.preventDefault(); saveDish(); });
+/* Waiter, kitchen and delivery windows. Each phone keeps the work that was chosen on it. */
+var WORKS = { counter: ['orders', 'take', 'food', 'sales'], waiter: ['take'], kitchen: ['kitchen'], delivery: ['delivery'] };
+var WORK_NAMES = { counter: 'Counter', waiter: 'Waiter', kitchen: 'Kitchen', delivery: 'Delivery' };
+var work = 'counter', taking = {}, takeId = '', takeBusy = false, finishing = null, seen = null;
+try { work = WORKS[localStorage.getItem('pakWork')] ? localStorage.getItem('pakWork') : 'counter'; } catch (e) {}
+(function () { var m = /[?&]work=(\w+)/.exec(location.search); if (m && WORKS[m[1]]) setWork(m[1]); })();
+el('work').value = work;
+function setWork(w) { work = w; try { localStorage.setItem('pakWork', w); } catch (e) {} }
+/* The owner at the counter can look into every window. */
+function areas() { return work !== 'counter' ? WORKS[work] : owner ? ['orders', 'take', 'kitchen', 'delivery', 'food', 'sales'] : ['orders', 'take', 'food']; }
+function label(s) { return { 'Pending': 'New', 'In Progress': 'In kitchen' }[s] || s; }
+function place(o) { return o.type === 'Dine In' ? (o.address ? 'Table ' + o.address : 'Dine In, no table number') : o.type; }
+function short(o) { return '#' + o.no.split('-').pop(); }
+function at(o) { return o.time.split(', ').pop(); }
+function dishes(o) { return '<ul>' + o.lines.map(function (l) { return '<li><b>' + l.qty + ' x</b> ' + esc(l.name) + '</li>'; }).join('') + '</ul>' + (o.notes ? '<div class="note"><b>Note:</b> ' + esc(o.notes) + '</div>' : ''); }
+function move(o, to, text, cls) { return '<button class="' + (cls || '') + '" data-move-no="' + esc(o.no) + '" data-from="' + esc(o.status) + '" data-to="' + to + '"' + (busy[o.no] ? ' disabled' : '') + '>' + text + '</button>'; }
+function pick(f) { return orders.filter(f).sort(function (a, b) { return a.no < b.no ? -1 : 1; }); }
+function group(title, list, html, empty) { return list.length || empty ? '<h2 class="grp">' + title + (list.length ? ' (' + list.length + ')' : '') + '</h2>' + (list.length ? '<div class="cards">' + list.map(html).join('') + '</div>' : '<p class="none2">' + empty + '</p>') : ''; }
+function ticket(o, extra, acts, cls) {
+  return '<article class="card tick ' + (cls || '') + '"><div class="row"><span class="where">' + esc(place(o)) + '</span><span class="no">' + short(o) + '</span></div><div>' + esc(at(o)) + '</div>' + dishes(o) + (extra || '') + (acts ? '<div class="acts">' + acts + '</div>' : '') + '</article>';
+}
+function callLink(o) { return o.phone ? '<a href="tel:' + esc(o.phone) + '">Call ' + esc(o.phone) + '</a>' : ''; }
+function addr(o) { return o.type === 'Delivery' && o.address ? '<div><b>Address:</b> ' + esc(o.address) + '</div>' : ''; }
+
+function drawTake() {
+  el('takeList').innerHTML =
+    group('Customer orders to send', pick(function (o) { return o.status === 'Pending'; }), function (o) { return ticket(o, addr(o) + callLink(o), move(o, 'In Progress', 'Send to kitchen', 'main')); }, 'No new orders from customers.') +
+    group('Food is ready', pick(function (o) { return o.status === 'Ready' && o.type !== 'Delivery'; }), function (o) { return ticket(o, '', move(o, 'Delivered', o.type === 'Dine In' ? 'Served at table' : 'Given to customer', 'main'), 'green'); }) +
+    group('In the kitchen now', pick(function (o) { return o.status === 'In Progress'; }), function (o) { return ticket(o); });
+}
+function drawKitchen() {
+  var fresh = orders.filter(function (o) { return o.status === 'Pending'; }).length;
+  el('kitchenList').innerHTML = (fresh ? '<p class="note">' + fresh + (fresh === 1 ? ' new customer order is' : ' new customer orders are') + ' waiting for the waiter to send.</p>' : '') +
+    group('Cook now', pick(function (o) { return o.status === 'In Progress'; }), function (o) { return ticket(o, addr(o), move(o, 'Ready', 'Food ready', 'main')); }, 'Nothing to cook now. New orders appear by themselves.') +
+    group('Ready', pick(function (o) { return o.status === 'Ready'; }), function (o) { return ticket(o, '', move(o, 'In Progress', 'Not ready yet'), 'green'); });
+}
+function toCollect(o) { return '<div class="collect' + (o.payment === 'Paid' ? ' ok' : '') + '">' + (o.payment === 'Paid' ? 'Already paid' : 'Collect ' + aed(o.total)) + '</div>'; }
+function drawDelivery() {
+  function full(o, acts) {
+    return ticket(o, addr(o) + callLink(o) + (o.location.indexOf('https:') === 0 ? '<a class="map" target="_blank" rel="noopener" href="' + esc(o.location) + '">Open map</a>' : '') + toCollect(o), acts);
+  }
+  var mine = function (s) { return pick(function (o) { return o.type === 'Delivery' && o.status === s; }); }, cooking = mine('Pending').length + mine('In Progress').length;
+  el('deliveryList').innerHTML = (cooking ? '<p class="note">' + cooking + (cooking === 1 ? ' delivery is' : ' deliveries are') + ' not ready yet.</p>' : '') +
+    group('On the way', mine('On The Way'), function (o) { return full(o, '<button class="main" data-finish="' + esc(o.no) + '"' + (busy[o.no] ? ' disabled' : '') + '>Delivered</button>' + move(o, 'Ready', 'Bring back')).replace('<ul>', '<div>Taken by <b>' + esc(o.by) + '</b></div><ul>'); }) +
+    group('Ready to take', mine('Ready'), function (o) { return full(o, move(o, 'On The Way', 'Start delivery', 'main')); }, 'No delivery is ready now.') +
+    group('Delivered today', mine('Delivered'), function (o) { return '<article class="card tick"><div class="row"><b>' + short(o) + '</b><span class="tag ' + esc(o.payment) + '">' + esc(o.payment) + '</span></div><div>' + aed(o.total) + ', ' + esc(o.address) + '</div></article>'; });
+}
+
+function drawStations() {
+  var mine = areas();
+  if (mine.indexOf(area) < 0) area = mine[0];
+  document.querySelectorAll('[data-area]').forEach(function (b) { b.hidden = mine.indexOf(b.dataset.area) < 0; });
+  el('areas').hidden = mine.length < 2;
+  if (!known) return;
+  if (area === 'take') drawTake();
+  if (area === 'kitchen') drawKitchen();
+  if (area === 'delivery') drawDelivery();
+}
+/* Rings only for what this phone has to do. */
+function ring(list) {
+  var keys = {}, fresh = false;
+  list.forEach(function (o) {
+    var mine = work === 'kitchen' ? o.status === 'In Progress' : work === 'delivery' ? o.type === 'Delivery' && o.status === 'Ready' :
+      o.status === 'Pending' || (work === 'waiter' && o.status === 'Ready' && o.type !== 'Delivery');
+    if (!mine) return;
+    keys[o.no + o.status] = 1;
+    if (seen && !seen[o.no + o.status]) fresh = true;
+  });
+  seen = keys;
+  if (fresh) beep();
+}
+function send(no, name, args, ok) {
+  busy[no] = 1; draw();
+  call(name, [token, no].concat(args), function () { delete busy[no]; warn(''); ok(); draw(); refresh(); },
+    function (m) { delete busy[no]; draw(); refresh(function () { warn(m); }); });
+}
+function awake() { if (work === 'kitchen' && token && navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen').catch(function () {}); }
+document.addEventListener('visibilitychange', awake);
+
+/* Waiter: a new order that goes straight to the kitchen. */
+function takeLines() { return menu.filter(function (i) { return taking[i.id]; }); }
+function takeType() { return document.querySelector('#take [name=ttype]:checked').value; }
+function drawTakeForm() {
+  var t = takeType(), q = el('takeSearch').value.trim().toLowerCase(), n = 0, sum = 0;
+  el('tableBox').hidden = t !== 'Dine In'; el('addrBox').hidden = t !== 'Delivery'; el('tphoneBox').hidden = t === 'Dine In';
+  el('tphoneText').textContent = t === 'Delivery' ? 'Mobile number' : 'Mobile number (optional)';
+  takeLines().forEach(function (i) { n += taking[i.id]; sum += taking[i.id] * i.price; });
+  el('takeDishes').innerHTML = menu.filter(function (i) { return (i.available || taking[i.id]) && i.name.toLowerCase().indexOf(q) >= 0; }).map(function (i) {
+    return '<div class="pickRow"><span><b>' + esc(i.name) + '</b><br>' + aed(i.price) + (i.available ? '' : ', <span class="err">sold out</span>') + '</span><span class="qty">' +
+      (taking[i.id] ? '<button type="button" data-less="' + esc(i.id) + '" aria-label="One less ' + esc(i.name) + '">&minus;</button><b>' + taking[i.id] + '</b>' : '') +
+      '<button type="button" data-more="' + esc(i.id) + '" aria-label="Add ' + esc(i.name) + '">+</button></span></div>';
+  }).join('') || '<p class="msg">No dish found.</p>';
+  el('takeGo').disabled = takeBusy;
+  el('takeGo').textContent = takeBusy ? 'Sending...' : n ? 'Send to kitchen: ' + n + (n === 1 ? ' item, ' : ' items, ') + aed(Math.round(sum * 100) / 100) : 'Send to kitchen';
+}
+el('takeNew').addEventListener('click', function () {
+  if (!takeLines().length) { el('takeForm').reset(); taking = {}; takeId = Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
+  el('takeErr').textContent = ''; el('takeDone').textContent = '';
+  drawTakeForm(); el('take').showModal(); el('take').scrollTop = 0;
+});
+el('takeClose').addEventListener('click', function () { el('take').close(); });
+el('takeForm').addEventListener('input', function () { el('takeErr').textContent = ''; drawTakeForm(); });
+el('takeForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  if (takeBusy) return;
+  var t = takeType(), where = t === 'Dine In' ? el('tableNo').value : t === 'Delivery' ? el('taddr').value : '', phone = t === 'Dine In' ? '' : el('tphone').value.replace(/[^\d+]/g, '');
+  var bad = !takeLines().length ? 'Add at least one dish.' : t === 'Dine In' && !where.trim() ? 'Enter the table number.' : t === 'Delivery' && where.trim().length < 5 ? 'Enter the delivery address.' :
+    (t === 'Delivery' || phone) && !/^\+?\d{7,15}$/.test(phone) ? 'Enter a correct mobile number.' : '';
+  el('takeErr').textContent = bad;
+  if (bad) return;
+  takeBusy = true; drawTakeForm();
+  call('takeOrder', [token, { type: t, address: where, phone: phone, notes: el('tnotes').value, requestId: takeId, items: takeLines().map(function (i) { return { id: i.id, qty: taking[i.id] }; }) }], function (r) {
+    takeBusy = false; taking = {}; el('take').close();
+    el('takeDone').textContent = (r.again ? 'This order had already reached the kitchen: #' : 'Sent to the kitchen: #') + r.orderNo.split('-').pop() + ', ' + aed(r.total);
+    refresh();
+  }, function (m) { takeBusy = false; drawTakeForm(); el('takeErr').textContent = m; });
+});
+
+/* Delivery: confirm the delivery and the payment. */
+function how() { var x = document.querySelector('#finish [name=how]:checked'); return x ? x.value : ''; }
+function drawFinish() {
+  var cash = how() === 'Cash', left = Math.round((Number(el('gotCash').value) - finishing.total) * 100) / 100;
+  el('gotBox').hidden = !cash;
+  el('gotLeft').textContent = !cash || !el('gotCash').value ? '' : left < 0 ? 'AED ' + money2(-left) + ' short' : 'Change: AED ' + money2(left);
+  el('noteText').textContent = how() === 'Not paid' ? 'Why is it not paid?' : 'Delivery note (optional)';
+}
+el('finish').addEventListener('input', function () { el('finishErr').textContent = ''; drawFinish(); });
+el('finishClose').addEventListener('click', function () { el('finish').close(); });
+el('finishForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var o = finishing, h = how(), cash = el('gotCash').value, note = el('gotNote').value;
+  var bad = !h ? 'Choose how the customer paid.' : h === 'Cash' && !(Number(cash) >= o.total) ? 'Enter the cash received, AED ' + money2(o.total) + ' or more.' : h === 'Not paid' && note.trim().length < 3 ? 'Write why the customer did not pay.' : '';
+  el('finishErr').textContent = bad;
+  if (bad || el('finishGo').disabled) return;
+  el('finishGo').disabled = true;
+  call('finishDelivery', [token, o.no, h, h === 'Cash' ? Number(cash) : '', note], function () {
+    el('finishGo').disabled = false; el('finish').close(); warn(''); refresh();
+  }, function (m) { el('finishGo').disabled = false; el('finishErr').textContent = m; refresh(); });
+});
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button');
+  if (!b) return;
+  var d = b.dataset;
+  if (d.moveNo) send(d.moveNo, 'moveOrder', [d.from, d.to], function () { orders.forEach(function (o) { if (o.no === d.moveNo) { o.status = d.to; o.by = staff; } }); });
+  else if (d.more) { taking[d.more] = Math.min(50, (taking[d.more] || 0) + 1); drawTakeForm(); }
+  else if (d.less) { if (!--taking[d.less]) delete taking[d.less]; drawTakeForm(); }
+  else if (d.finish) {
+    finishing = orders.filter(function (o) { return o.no === d.finish; })[0];
+    var paid = finishing.payment === 'Paid';
+    el('finishForm').reset();
+    document.querySelectorAll('#finish .pays label').forEach(function (l) { l.hidden = (l.querySelector('input').value === 'Paid') !== paid; });
+    if (paid) document.querySelector('#finish [value=Paid]').checked = true;
+    el('finishInfo').innerHTML = '<b>' + short(finishing) + '</b> ' + esc(finishing.address) + toCollect(finishing);
+    el('finishErr').textContent = ''; drawFinish(); el('finish').showModal();
+  }
+});
+
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 var last = kept();
 if (last && last.token) start(last.token, last.name, last.owner); else showInstall();

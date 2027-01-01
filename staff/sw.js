@@ -1,5 +1,5 @@
 /* Opens the app even on weak internet. Orders are never stored here; they always come from the server. */
-var NAME = 'pak-staff-2.0.0', FILES = ['./', 'manifest.json', 'icon-192.png', '../logo.png'];
+var NAME = 'pak-staff-2.1.0', FILES = ['./', 'manifest.json', 'icon-192.png', '../logo.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(NAME).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
 });
