@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pak Afghan Restaurant - Menu</title>
+<meta name="description" content="See the menu of Pak Afghan Restaurant and order for delivery, pick up or dine in.">
+<meta name="theme-color" content="#16307a">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=El+Messiri:wght@600;700&display=swap">
+<style>
+:root{--lapis:#16307a;--deep:#0e2058;--tile:#1b9aa3;--saffron:#f7a600;--bg:#edf3f8;--line:#cfdbe8;--text:#14203c;--soft:#51607d;--bad:#b3203a;--good:#1f7a4d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.4 "Alegreya Sans",system-ui,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:104px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tile);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+header{background:var(--lapis) url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' width='64' height='64' fill='none' stroke='%2353c5cf' stroke-opacity='.3'%3E%3Cpath d='M32 8 56 32 32 56 8 32ZM15 15H49V49H15ZM0 32H8M56 32H64M32 0V8M32 56V64'/%3E%3C/svg%3E");border-bottom:6px solid var(--tile);color:#fff}
+.top{display:flex;align-items:flex-end;gap:18px;padding-top:20px}
+.top img{flex:none;width:124px;height:152px;object-fit:contain;background:#fff;padding:18px 10px 6px;border-radius:50% 50% 0 0/38% 38% 0 0}
+.top div{padding-bottom:18px}
+h1,h2{font-family:"El Messiri","Alegreya Sans",serif;font-weight:700;line-height:1.15;margin:0}
+h1{font-size:30px;text-wrap:balance}
+.top p{margin:8px 0 0;font-size:17px;line-height:1.35}
+@media(min-width:700px){.top{gap:36px;padding-top:28px}.top img{width:188px;height:228px;padding:26px 16px 8px}.top div{padding-bottom:36px}h1{font-size:54px}.top p{font-size:21px}}
+#notice{display:none;background:#fff0cc;padding:12px 0;font-weight:700}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0 0;border-bottom:1px solid var(--line)}
+#search{width:100%;height:48px;padding:0 18px;border:1px solid var(--line);border-radius:24px;background:#fff}
+#cats{display:flex;gap:22px;overflow-x:auto;margin-top:4px;scrollbar-width:none}
+#cats button{flex:none;height:48px;padding:0 2px;border:0;border-bottom:4px solid transparent;background:none;color:var(--soft);font-weight:700}
+#cats button[aria-pressed=true]{color:var(--lapis);border-color:var(--saffron)}
+#menu{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));padding-top:18px;padding-bottom:28px}
+@media(min-width:700px){#menu{gap:22px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+.item{display:flex;flex-direction:column;background:#fff;border-radius:14px;overflow:hidden}
+.pic{position:relative;aspect-ratio:1;background:#dbe6f0;overflow:hidden}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pic img:not([src]){visibility:hidden}
+.info{flex:1;display:flex;flex-direction:column;padding:10px 12px 12px}
+.item h2{font:700 18px/1.2 "Alegreya Sans",system-ui,sans-serif}
+.item small{font-size:15px;line-height:1.25;color:var(--soft);margin-top:2px}
+.price{font-size:15px;color:var(--soft);margin:3px 0 10px}
+.info>.add,.info>.step{margin-top:auto}
+.add{height:44px;border:0;border-radius:10px;background:var(--saffron);font-weight:800}
+.add:active{background:#e09600}
+.step{display:flex;align-items:center;justify-content:space-between;background:var(--lapis);color:#fff;border-radius:10px;height:44px}
+.step button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:24px;font-weight:700}
+.step b{min-width:26px;text-align:center}
+.item.off img{filter:grayscale(1);opacity:.45}
+.item.off h2{color:var(--soft)}
+.out{position:absolute;left:0;right:0;bottom:0;background:var(--bad);color:#fff;text-align:center;font-weight:700;padding:5px}
+.msg{padding:40px 16px;text-align:center;grid-column:1/-1}
+.err{color:var(--bad);font-weight:700}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:12px 0 16px;display:none;z-index:3;background:linear-gradient(transparent,var(--bg) 45%)}
+.main{height:54px;border:0;border-radius:12px;background:var(--saffron);font-weight:800;font-size:19px;padding:0 20px}
+#bar button{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--lapis);color:#fff}
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,100vw - 16px);max-height:92vh;color:var(--text)}
+dialog::backdrop{background:rgba(9,18,48,.65)}
+@media(max-width:699px){dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0}}
+.dlg{padding:20px 18px}
+.dlg h2{font-size:27px;color:var(--lapis)}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.close{height:48px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:700}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .step{flex:none}
+.sum{display:flex;justify-content:space-between;padding:8px 0}
+.sum.total{font-size:23px;font-weight:800}
+label{display:block;font-weight:700;margin-top:14px}
+label input,label textarea{display:block;width:100%;min-height:50px;margin-top:4px;padding:10px 14px;border:1px solid #9fb0c6;border-radius:10px;background:#fff;font-weight:400}
+fieldset{border:0;margin:14px 0 0;padding:0}
+legend{font-weight:700;padding:0 0 4px}
+.types{display:flex;gap:4px;background:var(--bg);border-radius:12px;padding:4px}
+.types label{flex:1;margin:0;text-align:center;position:relative}
+.types input{position:absolute;inset:0;min-height:0;height:100%;margin:0;opacity:0;cursor:pointer}
+.types span{display:block;padding:11px 4px;border-radius:9px}
+.types input:checked+span{background:var(--lapis);color:#fff}
+.types input:focus-visible+span{outline:3px solid var(--tile)}
+.dlg .main{width:100%;margin-top:14px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--text)}
+.main:disabled{opacity:.6}
+#mapBox{margin-top:14px}
+#mapBox .close{width:100%;margin:6px 0 8px}
+.find{display:flex;gap:8px;margin-bottom:8px}
+.find input{flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid #9fb0c6;border-radius:10px;background:#fff}
+#mapBox .find .close{width:auto;margin:0}
+#mapWrap{position:relative;z-index:0;height:300px;border-radius:12px;overflow:hidden;background:#dbe6f0}
+#map{height:100%}
+.layers{display:flex;gap:8px;margin-bottom:8px}
+#mapBox .layers .close{flex:1;margin:0}
+#mapBox .layers [aria-pressed=true]{background:var(--lapis);border-color:var(--lapis);color:#fff}
+#pin{position:absolute;left:50%;top:50%;z-index:1000;width:36px;height:46px;margin:-46px 0 0 -18px;pointer-events:none}
+#locMsg{margin:8px 0 0}
+.ono{font-size:34px;font-weight:800;margin:8px 0;color:var(--lapis)}
+footer{background:var(--deep);color:#dfe8f6;margin-bottom:-104px;padding:26px 0 120px}
+footer a{color:#fff;font-weight:700;display:inline-block;padding:12px 20px 12px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><img id="logo" alt="Pak Afghan logo" width="168" height="200" src="logo.png"><div><h1 id="name">Pak Afghan Restaurant</h1><p id="hours"></p></div></div></header>
+<div id="notice" role="status"><div class="wrap"></div></div>
+<nav><div class="wrap"><input id="search" type="search" placeholder="Search dishes" aria-label="Search dishes"><div id="cats"></div></div></nav>
+<main id="menu" class="wrap"><p class="msg">Loading menu...</p></main>
+<footer><div class="wrap"><div id="address"></div><div id="contact"></div><div>Version 1.6.0</div></div></footer>
+<div id="bar"><div class="wrap"><button class="main" id="openCart"><span id="barCount"></span><span id="barTotal"></span></button></div></div>
+<dialog id="cart" aria-label="Your order"><div class="dlg" id="cartBody"></div></dialog>
+
+<script>
+window.onerror = function (m) { showError('Page error: ' + m); };
+var shop = null, cart = {}, cat = 'All', sending = false, requestId = newId(), pics = {};
+var form = { name: '', phone: '', type: '', address: '', notes: '' };
+var place = null, placeText = '', locating = false, map = null, layers = {}, mapBox = null, mapState = '', lookup = 0;
+var CAT_ORDER = ['Special Dishes', 'Breakfast', 'Lunch', 'Dinner'];
+
+function el(id) { return document.getElementById(id); }
+function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+function aed(v) { return 'AED ' + (v % 1 ? v.toFixed(2) : v); }
+function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
+function showError(m) { el('menu').innerHTML = '<p class="msg err">' + esc(m) + '</p>'; }
+
+/* 05:00 becomes 5 AM, 24:00 becomes 12 midnight. */
+function hour(v) {
+var p = String(v).split(':'), h = Number(p[0]) % 24, m = p[1] && p[1] !== '00' ? ':' + p[1] : '';
+if (!m && h === 0) return '12 midnight';
+if (!m && h === 12) return '12 noon';
+return (h % 12 || 12) + m + (h < 12 ? ' AM' : ' PM');
+}
+
+/* The menu and orders live in the restaurant's sheet; this page talks to it here. */
+var API = 'https://script.google.com/macros/s/AKfycbwCWTuqnaxx9V8DtbJlILuzU5W5sCa19JWcleEHuJNmYLtoFsvXajYx6hFyu_k1LapI2A/exec';
+function call(name, args, ok, fail) {
+  var done = false;
+  function end(fn, v) { if (!done) { done = true; clearTimeout(timer); fn(v); } }
+  var timer = setTimeout(function () { end(fail, 'No answer from the server. Please check your internet and try again.'); }, 30000);
+  fetch(API, { method: 'POST', body: JSON.stringify({ name: name, args: args }) })
+    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if ('error' in r) end(fail, String(r.error).replace(/^(Error: )+/, ''));
+      else end(ok, r.ok);
+    }, function () { end(fail, 'Could not reach the server. Please check your internet and try again.'); });
+}
+
+function load() { call('getShop', [], show, showError); }
+
+function show(data) {
+shop = data;
+var s = shop.settings;
+el('name').textContent = s.name;
+el('hours').innerHTML = 'Open ' + esc(hour(s.openFrom)) + ' to ' + esc(hour(s.openTo)) + '<br>Delivery ' + esc(hour(s.deliveryFrom)) + ' to ' + esc(hour(s.deliveryTo));
+el('address').textContent = s.address;
+if (s.logo) el('logo').src = s.logo;
+var sl = String.fromCharCode(47);
+el('contact').innerHTML = (s.landline ? '<a href="tel:' + esc(s.landline.replace(/[^\d+]/g, '')) + '">Call ' + esc(s.landline) + '</a>' : '') +
+(s.whatsapp ? '<a target="_blank" rel="noopener" href="https:' + sl + sl + 'wa.me' + sl + esc(s.whatsapp.replace(/\D/g, '')) + '">WhatsApp ' + esc(s.whatsapp) + '</a>' : '');
+var note = !shop.state.open ? 'We are closed for online orders now. You can still see the menu.' :
+!shop.state.delivery ? 'Delivery is closed now. Pick up and dine in are available.' : '';
+el('notice').style.display = note ? 'block' : 'none';
+el('notice').firstChild.textContent = note;
+drawCats();
+drawMenu();
+}
+
+/* Gets the latest menu, so a dish that has just sold out leaves the cart. */
+function sync() {
+call('getShop', [], function (data) {
+if (sending) return;
+var gone = data.items.filter(function (i) { return cart[i.id] && !i.available; });
+gone.forEach(function (i) { delete cart[i.id]; });
+show(data);
+if (!gone.length || !el('cart').open) return;
+var text = gone.map(function (i) { return i.name; }).join(', ') + ' just sold out and was removed from your order.';
+if (lines().length) drawCart(text);
+else { el('cart').close(); el('notice').style.display = 'block'; el('notice').firstChild.textContent = text; }
+}, function () {});
+}
+
+/* Photos added by staff are kept in the sheet and loaded after the menu is on screen. */
+function picture(i) {
+if (!i.photo) return '';
+var own = i.photo.indexOf('sheet:') === 0, src = own ? pics[i.photo] : i.photo;
+return '<img loading="lazy" alt=""' + (own ? ' data-pic="' + esc(i.photo) + '"' : '') + (src ? ' src="' + esc(src) + '"' : '') + '>';
+}
+function loadPics() {
+document.querySelectorAll('img[data-pic]:not([src])').forEach(function (img) {
+var key = img.dataset.pic;
+if (key in pics) return;
+pics[key] = '';
+call('getPhoto', [key], function (data) {
+pics[key] = data;
+if (data) document.querySelectorAll('img[data-pic="' + key + '"]').forEach(function (x) { x.src = data; });
+}, function () { delete pics[key]; });
+});
+}
+
+function drawCats() {
+var found = {};
+shop.items.forEach(function (i) { i.categories.forEach(function (c) { found[c] = 1; }); });
+var list = CAT_ORDER.filter(function (c) { return found[c]; })
+.concat(Object.keys(found).filter(function (c) { return CAT_ORDER.indexOf(c) < 0; }));
+el('cats').innerHTML = ['All'].concat(list).map(function (c) {
+return '<button data-cat="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + '</button>';
+}).join('');
+}
+
+function stepper(id) {
+return '<span class="step"><button type="button" data-dec="' + esc(id) + '" aria-label="Remove one">&minus;</button><b>' + cart[id] +
+'</b><button type="button" data-inc="' + esc(id) + '" aria-label="Add one">+</button></span>';
+}
+
+function drawMenu() {
+if (!shop) return;
+var q = el('search').value.trim().toLowerCase();
+var list = shop.items.filter(function (i) {
+return (cat === 'All' || i.categories.indexOf(cat) >= 0) && i.name.toLowerCase().indexOf(q) >= 0;
+});
+/* Sold out dishes go to the end. */
+list = list.filter(function (i) { return i.available; }).concat(list.filter(function (i) { return !i.available; }));
+el('menu').innerHTML = list.map(function (i) {
+var buy = !i.available ? '' : cart[i.id] ? stepper(i.id) :
+'<button class="add" data-inc="' + esc(i.id) + '" aria-label="Add ' + esc(i.name) + '">Add</button>';
+return '<article class="item' + (i.available ? '' : ' off') + '"><div class="pic">' + picture(i) +
+(i.available ? '' : '<span class="out">Sold out</span>') +
+'</div><div class="info"><h2>' + esc(i.name) + '</h2>' + (i.included ? '<small>With ' + esc(i.included) + '</small>' : '') +
+'<div class="price">' + aed(i.price) + '</div>' + buy + '</div></article>';
+}).join('') || '<p class="msg">No dish found. Try another word or category.</p>';
+loadPics();
+drawBar();
+}
+
+function lines() { return shop.items.filter(function (i) { return cart[i.id]; }); }
+function subtotal() { return lines().reduce(function (t, i) { return t + cart[i.id] * i.price; }, 0); }
+
+function drawBar() {
+var n = lines().reduce(function (t, i) { return t + cart[i.id]; }, 0);
+el('bar').style.display = n ? 'block' : 'none';
+el('barCount').textContent = 'View order (' + n + ')';
+el('barTotal').textContent = aed(subtotal());
+}
+
+function change(id, by) {
+cart[id] = Math.min(50, (cart[id] || 0) + by);
+if (cart[id] <= 0) delete cart[id];
+drawMenu();
+if (el('cart').open) { if (lines().length) drawCart(); else el('cart').close(); }
+}
+
+function drawCart(error) {
+var s = shop.settings, sub = subtotal();
+var types = (shop.state.delivery ? ['Delivery'] : []).concat(['Pick Up', 'Dine In']);
+if (types.indexOf(form.type) < 0) form.type = types[0];
+var fee = form.type === 'Delivery' ? s.deliveryFee : 0;
+var delivery = form.type === 'Delivery';
+var placeLabel = delivery && mapState === 'failed' ? 'Delivery address (building, flat, street)' : form.type === 'Dine In' ? 'Table number (optional)' : '';
+el('cartBody').innerHTML = '<div class="head"><h2>Your order</h2><button class="close" data-close>Close</button></div>' +
+lines().map(function (i) {
+return '<div class="line"><span><b>' + esc(i.name) + '</b><br>' + aed(i.price * cart[i.id]) + '</span>' + stepper(i.id) + '</div>';
+}).join('') +
+(fee ? '<div class="sum"><span>Delivery fee</span><span>' + aed(fee) + '</span></div>' : '') +
+'<div class="sum total"><span>Total</span><span>' + aed(sub + fee) + '</span></div>' +
+(shop.state.open ? '<form id="order" novalidate>' +
+'<fieldset><legend>How would you like it?</legend><div class="types">' + types.map(function (t) {
+return '<label><input type="radio" name="type" value="' + t + '"' + (t === form.type ? ' checked' : '') + '><span>' + t + '</span></label>';
+}).join('') + '</div></fieldset>' +
+'<label>Your name<input name="name" maxlength="60" autocomplete="name" value="' + esc(form.name) + '"></label>' +
+'<label>Mobile number<input name="phone" type="tel" maxlength="20" autocomplete="tel" value="' + esc(form.phone) + '"></label>' +
+(delivery && mapState !== 'failed' ? '<div id="locBox"></div>' : '') +
+(placeLabel ? '<label>' + placeLabel + '<textarea name="address" maxlength="250" rows="2">' + esc(form.address) + '</textarea></label>' : '') +
+'<label>' + (delivery ? 'Flat number or notes (optional)' : 'Notes for the kitchen (optional)') + '<input name="notes" maxlength="250" value="' + esc(form.notes) + '"></label>' +
+'<p class="err" id="orderErr" role="alert">' + esc(error || '') + '</p>' +
+'<button class="main" id="send">Place order</button><p>You pay when you receive your food.</p></form>'
+: '<p class="err">We are closed for online orders now. Opening hours: ' + esc(hour(s.openFrom) + ' to ' + hour(s.openTo)) + '.</p>');
+if (el('locBox')) showMap();
+if (error && error.indexOf('no longer available') > 0) sync();
+}
+document.addEventListener('click', function (e) { if (e.target.closest('#openCart')) sync(); });
+
+/* The map is built once and moved back into the form each time the form is drawn again. */
+function showMap() {
+  if (!mapBox) {
+    mapBox = document.createElement('div');
+    mapBox.id = 'mapBox';
+    mapBox.innerHTML = '<b>Where should we deliver?</b><button type="button" class="close" id="locate">Use my location</button>' +
+      '<div class="find"><input id="findText" maxlength="100" placeholder="Search area or building" aria-label="Search area or building">' +
+      '<button type="button" class="close" id="find">Find</button></div>' +
+      '<div class="layers"><button type="button" class="close" data-layer="Map" aria-pressed="true">Map</button>' +
+      '<button type="button" class="close" data-layer="Satellite" aria-pressed="false">Satellite</button></div>' +
+      '<div id="mapWrap"><div id="map"></div><svg id="pin" viewBox="0 0 36 46" aria-hidden="true"><path d="M18 45C18 45 34 28 34 17A16 16 0 0 0 2 17C2 28 18 45 18 45Z" fill="#c62828" stroke="#fff" stroke-width="2"/><circle cx="18" cy="17" r="6" fill="#fff"/></svg></div>' +
+      '<p id="locMsg" role="status">Loading map...</p>';
+  }
+  el('locBox').appendChild(mapBox);
+  if (map) map.invalidateSize({ animate: false });
+  else if (!mapState) loadMap();
+}
+
+function loadMap() {
+  var base = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.';
+  mapState = 'loading';
+  function failed() {
+    if (mapState !== 'loading') return;
+    mapState = 'failed';
+    if (el('order') && !sending) drawCart();
+  }
+  var css = document.createElement('link'), js = document.createElement('script');
+  css.rel = 'stylesheet';
+  css.href = base + 'css';
+  css.integrity = 'sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H';
+  js.src = base + 'js';
+  js.integrity = 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH';
+  css.crossOrigin = js.crossOrigin = 'anonymous';
+  css.onerror = js.onerror = failed;
+  css.onload = function () { if (mapState === 'loading') document.head.appendChild(js); };
+  js.onload = function () { if (mapState === 'loading') startMap(); };
+  setTimeout(failed, 20000);
+  document.head.appendChild(css);
+}
+
+function startMap() {
+  mapState = 'ready';
+  map = L.map(mapBox.querySelector('#map'), { trackResize: false }).setView([24.55, 54.55], 10);
+  layers.Map = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
+    attribution: '&copy; <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+  function esri(name) {
+    return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/' + name + '/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 19, maxNativeZoom: 18, attribution: 'Powered by Esri | Esri, Maxar, Earthstar Geographics' });
+  }
+  /* Satellite photo with road and place names on top. */
+  layers.Satellite = L.layerGroup([esri('World_Imagery'), esri('Reference/World_Transportation'), esri('Reference/World_Boundaries_and_Places')]);
+  map.on('click', function (e) { map.setView(e.latlng, Math.max(map.getZoom(), 17)); });
+  map.on('moveend', pinMoved);
+  window.addEventListener('resize', function () { if (mapBox.isConnected) map.invalidateSize({ animate: false }); });
+  locate();
+}
+
+function showLayer(name) {
+  if (!map) return;
+  Object.keys(layers).forEach(function (k) {
+    if (k === name) layers[k].addTo(map); else layers[k].remove();
+    mapBox.querySelector('[data-layer=' + k + ']').setAttribute('aria-pressed', k === name);
+  });
+}
+
+function mapMessage(text, isError) {
+  var p = mapBox.querySelector('#locMsg');
+  p.textContent = text;
+  p.className = isError ? 'err' : '';
+}
+
+function pinMoved() {
+  var c = map.getCenter().wrap(), id = ++lookup;
+  placeText = '';
+  if (map.getZoom() < 15) {
+    place = null;
+    mapMessage('Tap your building on the map to put the pin there.');
+    return;
+  }
+  place = { lat: c.lat, lng: c.lng };
+  mapMessage('Finding the address...');
+  setTimeout(function () {
+    if (id !== lookup) return;
+    call('findAddress', [c.lat, c.lng], function (text) {
+      if (id !== lookup) return;
+      placeText = text;
+      mapMessage('Deliver to: ' + (text || 'the pin on the map') + '. Move the map if the pin is not on your building.');
+    }, function () {
+      if (id === lookup) mapMessage('Deliver to: the pin on the map. Move the map if the pin is not on your building.');
+    });
+  }, 700);
+}
+
+function locate() {
+  var id = lookup;
+  if (locating || !map) return;
+  function failed() {
+    locating = false;
+    if (id === lookup) mapMessage('We could not find your location. Search your area, or tap your building on the map.', true);
+  }
+  if (!navigator.geolocation) { failed(); return; }
+  locating = true;
+  mapMessage('Finding your location...');
+  navigator.geolocation.getCurrentPosition(function (p) {
+    locating = false;
+    if (id !== lookup) return;
+    var a = p.coords.accuracy;
+    map.setView([p.coords.latitude, p.coords.longitude], a <= 200 ? 17 : a <= 2000 ? 14 : 12, { animate: false });
+  }, failed, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+}
+
+function findArea() {
+  var b = mapBox.querySelector('#find');
+  if (!map || b.disabled) return;
+  b.disabled = true;
+  var id = ++lookup;
+  mapMessage('Searching...');
+  call('findPlace', [mapBox.querySelector('#findText').value], function (r) {
+    b.disabled = false;
+    if (id === lookup) map.setView([r.lat, r.lng], r.exact ? 17 : 14, { animate: false });
+  }, function (m) {
+    b.disabled = false;
+    if (id === lookup) mapMessage(m, true);
+  });
+}
+
+function send() {
+  if (sending) return;
+  var err = form.name.trim().length < 2 ? 'Please enter your name.' :
+    !/^\+?\d{9,15}$/.test(form.phone.replace(/[^\d+]/g, '')) ? 'Please enter a valid mobile number.' :
+    form.type !== 'Delivery' ? '' : mapState !== 'failed' ? (place ? '' : 'Please mark your place on the map.') :
+    form.address.trim().length < 5 ? 'Please enter your delivery address.' : '';
+  if (err) { el('orderErr').textContent = err; return; }
+  sending = true;
+  el('send').disabled = true;
+  el('send').textContent = 'Sending...';
+  el('orderErr').textContent = '';
+  var order = {
+    name: form.name, phone: form.phone, type: form.type, address: form.type === 'Pick Up' ? '' : form.type === 'Delivery' && mapState !== 'failed' ? placeText : form.address,
+    location: form.type === 'Delivery' ? place : null, notes: form.notes, requestId: requestId, items: lines().map(function (i) { return { id: i.id, qty: cart[i.id] }; })
+  };
+  var summary = lines().map(function (i) { return cart[i.id] + ' x ' + i.name; }).join('\n');
+  call('placeOrder', [order], function (r) {
+    sending = false;
+    requestId = newId();
+    cart = {};
+    drawMenu();
+    var msg = 'Order ' + r.orderNo + '\n' + summary + '\nTotal: ' + aed(r.total) + '\n' + order.type + '\nName: ' + order.name;
+    el('cartBody').innerHTML = '<h2>Order received</h2><p>Your order number is</p><p class="ono">' + esc(r.orderNo) + '</p><p>Total ' +
+      aed(r.total) + '. Please keep this number.</p><a class="main" target="_blank" rel="noopener" href="https://wa.me/' +
+      esc(shop.settings.whatsapp.replace(/\D/g, '')) + '?text=' + encodeURIComponent(msg) + '">Also send on WhatsApp</a>' +
+      '<p><button class="close" data-close>Back to menu</button></p>';
+  }, function (m) {
+    sending = false;
+    drawCart(m);
+  });
+}
+
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button');
+  if (!b || sending) return;
+  if (b.dataset.cat) { cat = b.dataset.cat; drawCats(); drawMenu(); }
+  else if (b.dataset.inc) change(b.dataset.inc, 1);
+  else if (b.dataset.dec) change(b.dataset.dec, -1);
+  else if ('close' in b.dataset) el('cart').close();
+  else if (b.id === 'locate') locate();
+  else if (b.id === 'find') findArea();
+  else if (b.dataset.layer) showLayer(b.dataset.layer);
+  else if (b.id === 'openCart') { drawCart(); el('cart').showModal(); }
+});
+document.addEventListener('input', function (e) {
+  if (e.target.name in form) form[e.target.name] = e.target.value;
+  if (e.target.name === 'type') drawCart();
+});
+document.addEventListener('keydown', function (e) {
+  if (e.target.id === 'findText' && e.key === 'Enter') { e.preventDefault(); findArea(); }
+});
+document.addEventListener('submit', function (e) { e.preventDefault(); send(); });
+document.addEventListener('error', function (e) {
+  if (e.target.tagName === 'IMG') e.target.style.visibility = 'hidden';
+}, true);
+el('search').addEventListener('input', drawMenu);
+load();
+</script>
+</body>
+</html>
