@@ -106,22 +106,37 @@ legend{font-weight:700;padding:0 0 4px}
 #install{max-width:420px;width:calc(100% - 32px);margin:0 auto 28px;text-align:center}
 #install button{width:100%;background:var(--lapis);border-color:var(--lapis);color:#fff}
 #install p{margin:0}
+#paper{margin:18px 0;color:var(--ink)}#paper select{width:auto;min-height:44px;margin-left:8px;padding:8px 12px;font:inherit;border:1px solid #9fb1c8;border-radius:10px;background:#fff}
+#slip{display:none;position:absolute;left:0;top:0;background:#fff;color:#000;font:13px/1.35 Arial,Helvetica,sans-serif;padding:2mm 3mm 4mm}
+#slip.measure{display:block;visibility:hidden}
+#slip h1,#slip p{margin:0;text-align:center;font-family:inherit;color:#000}
+#slip h1{font-size:17px;line-height:1.25;font-weight:700;text-transform:uppercase}
+#slip .big{font-size:30px;line-height:1.3;font-weight:700}
+#slip .two{display:flex;justify-content:space-between;gap:3mm}#slip .two b{text-align:right;overflow-wrap:anywhere}
+#slip hr{border:0;border-top:2px dashed #000;margin:2mm 0}
+#slip .pay{border:2px solid #000;font-size:16px;font-weight:700;padding:1.5mm;margin:2mm 0}
+#slip .item{font-size:15px;font-weight:700;margin:1mm 0}#slip .item span:last-child{white-space:nowrap}
+#slip .sum{font-size:18px;font-weight:700}#slip .txt{text-align:left;overflow-wrap:anywhere}
+#slip.w58{font-size:11px;padding:1mm 2mm 4mm}#slip.w58 h1{font-size:14px}#slip.w58 .item{font-size:12px}#slip.w58 .pay{font-size:13px}#slip.w58 .sum{font-size:15px}
+@media print{html,body{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important}body>*:not(#slip){display:none!important}#slip{display:block!important;visibility:visible!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><img class="badge" id="badge" alt="" src="../logo.png"><div><h1>Pak Afghan - Staff Orders</h1><small id="who">Version 1.7.0</small></div></div><button id="logout" hidden>Log out</button></div></header>
+<header><div class="wrap"><div class="brand"><img class="badge" id="badge" alt="" src="../logo.png"><div><h1>Pak Afghan - Staff Orders</h1><small id="who">Version 1.8.0</small></div></div><button id="logout" hidden>Log out</button></div></header>
 <form id="login"><img class="big" id="big" alt="Pak Afghan logo"><h2>Staff login</h2>
 <label>Your name<input id="staffName" maxlength="40" autocomplete="name"></label>
 <label>Staff PIN<input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
 <p class="err" id="loginErr" role="alert"></p><button class="main" id="loginBtn">Log in</button>
 </form>
 
+<div id="slip"></div>
+<style id="page"></style>
 <div id="install" hidden><button type="button" id="installBtn" hidden>Install this app</button><p id="installHelp"></p></div>
 
 <div id="app" class="wrap" hidden>
 <div id="areas"><button data-area="orders">Orders</button><button data-area="food">Food</button><button data-area="sales">Sales</button></div>
 <div class="err" id="alert" role="alert" hidden></div>
-<section id="ordersArea"><div class="tabs" id="tabs"></div><div id="orders"><p class="msg">Loading orders...</p></div></section>
+<section id="ordersArea"><div class="tabs" id="tabs"></div><div id="orders"><p class="msg">Loading orders...</p></div><label id="paper">Slip paper<select id="paperSize"><option value="80">80 mm (wide)</option><option value="58">58 mm (narrow)</option></select></label></section>
 <section id="foodArea" hidden>
 <div class="foodTop"><input id="foodSearch" type="search" placeholder="Search dishes" aria-label="Search dishes"><button class="main" id="newDish">Add dish</button></div>
 <div id="foodCount"></div><div id="foodList"></div>
@@ -150,7 +165,7 @@ legend{font-weight:700;padding:0 0 4px}
 
 <script>
 window.onerror = function (m) { warn('Page error: ' + m); };
-var VERSION = '1.7.0';
+var VERSION = '1.8.0';
 var token = '', staff = '', orders = [], drivers = [], menu = [], area = 'orders', tab = 'Active', known = null, busy = {}, timer = null, audio = null;
 var pics = {}, editing = null, shot = null, saving = false, reading = 0, frame = 0;
 var TABS = ['Active', 'Pending', 'In Progress', 'Ready', 'Delivered', 'Cancelled'];
@@ -322,8 +337,45 @@ o.lines.map(function (l) { return '<li><b>' + l.qty + ' x</b> ' + esc(l.name) + 
 (o.fee ? '<div>Includes delivery fee ' + aed(o.fee) + '</div>' : '') +
 '<div class="acts">' + (next ? act('Status', next[0], next[1], 'main') : '') +
 (o.status === 'Cancelled' ? '' : act('Payment', paid ? 'Unpaid' : 'Paid', paid ? 'Set as unpaid' : 'Mark paid')) +
-(next ? act('Status', 'Cancelled', 'Cancel order') : act('Status', 'Pending', 'Reopen')) + '</div></article>';
+(next ? act('Status', 'Cancelled', 'Cancel order') : act('Status', 'Pending', 'Reopen')) +
+'<button data-slip="' + esc(o.no) + '">Print slip</button>' + '</div></article>';
 }
+
+/* Counter slip on a receipt printer. The page is as wide as the paper roll and as long as the slip. */
+var paper = 80;
+try { paper = localStorage.getItem('pakPaper') === '58' ? 58 : 80; } catch (e) {}
+function slip(o) {
+  function two(a, b) { return '<div class="two"><span>' + a + '</span><b>' + esc(b) + '</b></div>'; }
+  function money(v) { return 'AED ' + Number(v || 0).toFixed(2); }
+  var t = o.time.split(', '), h = (t[1] || '').split(':'), n = Number(h[0]);
+  var clock = h.length === 2 ? ('0' + (n % 12 || 12)).slice(-2) + ':' + h[1] + (n < 12 ? ' AM' : ' PM') : '';
+  var box = el('slip');
+  box.innerHTML = '<h1>Pak Afghan Restaurant</h1><p>COUNTER ORDER SLIP</p><p class="big">#' + esc(o.no.split('-').pop()) + '</p><p>' + esc(o.no) + '</p><hr>' +
+    two('Type', o.type.toUpperCase()) + two('Date', t[0]) + two('Time', clock) + two('Staff', staff) + two('Station', 'MAIN COUNTER') +
+    (o.type === 'Dine In' && o.address ? two('Table', o.address) : '') + two('Customer', o.name) + two('Phone', o.phone) + '<hr>' +
+    (o.type === 'Delivery' && o.address ? '<p class="txt"><b>Address:</b> ' + esc(o.address) + '</p>' : '') +
+    (o.notes ? '<p class="txt"><b>Note:</b> ' + esc(o.notes) + '</p>' : '') +
+    '<p class="pay">' + (o.status === 'Cancelled' ? 'CANCELLED' : o.payment === 'Paid' ? 'PAID' : 'AWAITING PAYMENT') + '</p>' +
+    o.lines.map(function (l) { return '<div class="two item"><span>' + l.qty + ' x ' + esc(l.name) + '</span><span>' + money(l.qty * l.price) + '</span></div>'; }).join('') +
+    (o.fee ? '<div class="two item"><span>Delivery fee</span><span>' + money(o.fee) + '</span></div>' : '') +
+    '<hr><div class="two sum"><span>TOTAL</span><span>' + money(o.total) + '</span></div><hr><p>Thank you</p>';
+  box.style.width = paper + 'mm';
+  box.className = (paper === 58 ? 'w58 ' : '') + 'measure';
+  var tall = Math.max(paper + 1, Math.ceil(box.offsetHeight * 25.4 / 96) + 2);
+  box.classList.remove('measure');
+  el('page').textContent = '@page{size:' + paper + 'mm ' + tall + 'mm;margin:0}';
+  print();
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-slip]');
+  var o = b && orders.filter(function (x) { return x.no === b.dataset.slip; })[0];
+  if (o) slip(o);
+});
+el('paperSize').value = paper;
+el('paperSize').addEventListener('change', function () {
+  paper = Number(this.value);
+  try { localStorage.setItem('pakPaper', paper); } catch (e) {}
+});
 
 function update(no, field, value) {
 if (value === 'Cancelled' && !confirm('Cancel order ' + no + '?')) return;
