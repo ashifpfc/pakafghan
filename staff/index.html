@@ -125,10 +125,10 @@ legend{font-weight:700;padding:0 0 4px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><img class="badge" id="badge" alt="" src="../logo.png"><div><h1>Pak Afghan - Staff Orders</h1><small id="who">Version 1.9.2</small></div></div><button id="logout" hidden>Log out</button></div></header>
+<header><div class="wrap"><div class="brand"><img class="badge" id="badge" alt="" src="../logo.png"><div><h1>Pak Afghan - Staff Orders</h1><small id="who">Version 2.0.0</small></div></div><button id="logout" hidden>Log out</button></div></header>
 <form id="login"><img class="big" id="big" alt="Pak Afghan logo"><h2>Staff login</h2>
 <label>Your name<input id="staffName" maxlength="40" autocomplete="name"></label>
-<label>Staff PIN<input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+<label>Staff or owner PIN<input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
 <p class="err" id="loginErr" role="alert"></p><button class="main" id="loginBtn">Log in</button>
 </form>
 
@@ -168,7 +168,7 @@ legend{font-weight:700;padding:0 0 4px}
 
 <script>
 window.onerror = function (m) { warn('Page error: ' + m); };
-var VERSION = '1.9.2';
+var VERSION = '2.0.0';
 var token = '', staff = '', orders = [], drivers = [], menu = [], area = 'orders', tab = 'Active', known = null, busy = {}, timer = null, audio = null;
 var pics = {}, editing = null, shot = null, saving = false, reading = 0, frame = 0;
 var TABS = ['Active', 'Pending', 'In Progress', 'Ready', 'Delivered', 'Cancelled'];
@@ -220,18 +220,27 @@ el('loginBtn').disabled = true;
 el('loginErr').textContent = '';
 call('staffLogin', [el('staffName').value, el('pin').value], function (r) {
 el('loginBtn').disabled = false;
-keep({ token: r.token, name: r.name });
-start(r.token, r.name);
+keep({ token: r.token, name: r.name, owner: r.owner });
+start(r.token, r.name, r.owner);
 }, function (m) {
 el('loginBtn').disabled = false;
 el('loginErr').textContent = m;
 });
 }
 
-function start(newToken, name) {
-  token = newToken; staff = name;
+/* The server decides who is the owner; here it only hides what staff cannot use. */
+var owner = false;
+function setOwner(yes) {
+  owner = !!yes;
+  document.querySelector('[data-area=sales]').hidden = !owner;
+  if (!owner && area === 'sales') area = 'orders';
+  el('who').textContent = staff + (owner ? ' (owner)' : '') + ', version ' + VERSION;
+}
+function start(newToken, name, isOwner) {
+  token = newToken; staff = name; area = 'orders';
+  el('from').value = ''; el('reportBody').innerHTML = '';
   el('login').hidden = true; el('app').hidden = false; el('logout').hidden = false;
-  el('who').textContent = staff + ', version ' + VERSION;
+  setOwner(isOwner);
   showInstall();
   draw();
   refresh();
@@ -284,6 +293,7 @@ var mine = token;
 call('getOrders', [token], function (data) {
 if (mine !== token) return;
 var list = data.orders, ids = {};
+if (data.owner !== owner) { setOwner(data.owner); keep({ token: token, name: staff, owner: owner }); }
 drivers = data.drivers;
 /* While a change is being saved, the older list from the server must not undo it on screen. */
 if (!Object.keys(busy).length) { menu = data.menu; orders = list; }
@@ -472,7 +482,7 @@ return '<article class="dish' + (i.available ? '' : ' off') + '">' +
 (i.photo ? '<img loading="lazy" alt=""' + (own ? ' data-pic="' + esc(i.photo) + '"' : '') + (src ? ' src="' + esc(src) + '"' : '') + '>' : '<span class="none"></span>') +
 '<div><b>' + esc(i.name) + '</b>' + aed(i.price) + (i.available ? '' : ', <span class="err">sold out</span>') + '</div><div class="acts">' +
 '<button data-stock="' + esc(i.id) + '" data-on="' + (i.available ? '' : '1') + '" class="' + (i.available ? 'soldout' : 'back') + '"' + off + '>' + (i.available ? 'Mark sold out' : 'Back in stock') + '</button>' +
-'<button data-price="' + esc(i.id) + '"' + off + '>Change price</button><button data-edit="' + esc(i.id) + '"' + off + '>Edit dish and photo</button></div></article>';
+(owner ? '<button data-price="' + esc(i.id) + '"' + off + '>Change price</button><button data-edit="' + esc(i.id) + '"' + off + '>Edit dish and photo</button>' : '') + '</div></article>';
 }).join('') || (known ? '<p class="msg">No dish found.</p>' : '');
 loadPics();
 }
@@ -748,7 +758,7 @@ el('login').addEventListener('submit', function (e) { e.preventDefault(); login(
 el('dishForm').addEventListener('submit', function (e) { e.preventDefault(); saveDish(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 var last = kept();
-if (last && last.token) start(last.token, last.name); else showInstall();
+if (last && last.token) start(last.token, last.name, last.owner); else showInstall();
 </script>
 </body>
 </html>

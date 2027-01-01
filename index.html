@@ -100,7 +100,7 @@ footer a{color:#fff;font-weight:700;display:inline-block;padding:12px 20px 12px 
 <div id="notice" role="status"><div class="wrap"></div></div>
 <nav><div class="wrap"><input id="search" type="search" placeholder="Search dishes" aria-label="Search dishes"><div id="cats"></div></div></nav>
 <main id="menu" class="wrap"><p class="msg">Loading menu...</p></main>
-<footer><div class="wrap"><div id="address"></div><div id="contact"></div><div>Version 1.8.2</div></div></footer>
+<footer><div class="wrap"><div id="address"></div><div id="contact"></div><div>Version 1.9.0</div></div></footer>
 <div id="bar"><div class="wrap"><button class="main" id="openCart"><span id="barCount"></span><span id="barTotal"></span></button></div></div>
 <dialog id="cart" aria-label="Your order"><div class="dlg" id="cartBody"></div></dialog>
 
@@ -465,6 +465,14 @@ el('search').addEventListener('input', drawMenu);
   });
   /* Moved by the customer, or still gliding from the customer's own swipe. */
   addEventListener('scroll', function () { if (at === null || Math.abs(scrollY - at) > 3) hold(); }, { passive: true });
+  /* After a full round the page opens afresh with the newest menu. With dishes in the cart, or a chosen list, only the menu is renewed. */
+  function renew() {
+    if (lines().length || cat !== 'All' || el('search').value) { sync(); return; }
+    fetch(location.href, { cache: 'reload' }).then(function (r) {
+      if (r.ok && at === 0 && !lines().length && !el('cart').open) location.reload();
+    }).catch(function () {});
+  }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function step(now) {
     requestAnimationFrame(step);
     var gap = Math.min(now - last, 100);
@@ -478,7 +486,7 @@ el('search').addEventListener('input', drawMenu);
     if (back) {
       back.t = Math.min(1, back.t + gap / GLIDE);
       at = back.from * (1 + Math.cos(Math.PI * back.t)) / 2;
-      if (back.t === 1) { at = 0; back = null; next = Date.now() + REST; }
+      if (back.t === 1) { at = 0; back = null; next = Date.now() + REST; renew(); }
       scrollTo(0, at);
       return;
     }
