@@ -100,14 +100,14 @@ footer a{color:#fff;font-weight:700;display:inline-block;padding:12px 20px 12px 
 <div id="notice" role="status"><div class="wrap"></div></div>
 <nav><div class="wrap"><input id="search" type="search" placeholder="Search dishes" aria-label="Search dishes"><div id="cats"></div></div></nav>
 <main id="menu" class="wrap"><p class="msg">Loading menu...</p></main>
-<footer><div class="wrap"><div id="address"></div><div id="contact"></div><div>Version 1.8.0</div></div></footer>
+<footer><div class="wrap"><div id="address"></div><div id="contact"></div><div>Version 1.8.1</div></div></footer>
 <div id="bar"><div class="wrap"><button class="main" id="openCart"><span id="barCount"></span><span id="barTotal"></span></button></div></div>
 <dialog id="cart" aria-label="Your order"><div class="dlg" id="cartBody"></div></dialog>
 
 <script>
 window.onerror = function (m) { showError('Page error: ' + m); };
 var shop = null, cart = {}, cat = 'All', sending = false, requestId = newId(), pics = {};
-var form = { name: '', phone: '', type: '', address: '', notes: '' };
+var form = { phone: '', type: '', address: '', notes: '' };
 var place = null, placeText = '', locating = false, map = null, layers = {}, mapBox = null, mapState = '', lookup = 0;
 var CAT_ORDER = ['Special Dishes', 'Breakfast', 'Lunch', 'Dinner'];
 
@@ -260,7 +260,6 @@ return '<div class="line"><span><b>' + esc(i.name) + '</b><br>' + aed(i.price * 
 '<fieldset><legend>How would you like it?</legend><div class="types">' + types.map(function (t) {
 return '<label><input type="radio" name="type" value="' + t + '"' + (t === form.type ? ' checked' : '') + '><span>' + t + '</span></label>';
 }).join('') + '</div></fieldset>' +
-'<label>Your name<input name="name" maxlength="60" autocomplete="name" value="' + esc(form.name) + '"></label>' +
 '<label>Mobile number<input name="phone" type="tel" maxlength="20" autocomplete="tel" value="' + esc(form.phone) + '"></label>' +
 (delivery && mapState !== 'failed' ? '<div id="locBox"></div>' : '') +
 (placeLabel ? '<label>' + placeLabel + '<textarea name="address" maxlength="250" rows="2">' + esc(form.address) + '</textarea></label>' : '') +
@@ -401,7 +400,7 @@ function findArea() {
 
 function send() {
   if (sending) return;
-  var err = form.name.trim().length < 2 ? 'Please enter your name.' :
+  var err = 
     !/^\+?\d{9,15}$/.test(form.phone.replace(/[^\d+]/g, '')) ? 'Please enter a valid mobile number.' :
     form.type !== 'Delivery' ? '' : mapState !== 'failed' ? (place ? '' : 'Please mark your place on the map.') :
     form.address.trim().length < 5 ? 'Please enter your delivery address.' : '';
@@ -411,7 +410,7 @@ function send() {
   el('send').textContent = 'Sending...';
   el('orderErr').textContent = '';
   var order = {
-    name: form.name, phone: form.phone, type: form.type, address: form.type === 'Pick Up' ? '' : form.type === 'Delivery' && mapState !== 'failed' ? placeText : form.address,
+    name: 'Customer', phone: form.phone, type: form.type, address: form.type === 'Pick Up' ? '' : form.type === 'Delivery' && mapState !== 'failed' ? placeText : form.address,
     location: form.type === 'Delivery' ? place : null, notes: form.notes, requestId: requestId, items: lines().map(function (i) { return { id: i.id, qty: cart[i.id] }; })
   };
   var summary = lines().map(function (i) { return cart[i.id] + ' x ' + i.name; }).join('\n');
@@ -420,7 +419,7 @@ function send() {
     requestId = newId();
     cart = {};
     drawMenu();
-    var msg = 'Order ' + r.orderNo + '\n' + summary + '\nTotal: ' + aed(r.total) + '\n' + order.type + '\nName: ' + order.name;
+    var msg = 'Order ' + r.orderNo + '\n' + summary + '\nTotal: ' + aed(r.total) + '\n' + order.type + '\nMobile: ' + order.phone;
     el('cartBody').innerHTML = '<h2>Order received</h2><p>Your order number is</p><p class="ono">' + esc(r.orderNo) + '</p><p>Total ' +
       aed(r.total) + '. Please keep this number.</p><a class="main" target="_blank" rel="noopener" href="https://wa.me/' +
       esc(shop.settings.whatsapp.replace(/\D/g, '')) + '?text=' + encodeURIComponent(msg) + '">Also send on WhatsApp</a>' +

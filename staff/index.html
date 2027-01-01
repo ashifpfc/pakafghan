@@ -125,7 +125,7 @@ legend{font-weight:700;padding:0 0 4px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><img class="badge" id="badge" alt="" src="../logo.png"><div><h1>Pak Afghan - Staff Orders</h1><small id="who">Version 1.9.1</small></div></div><button id="logout" hidden>Log out</button></div></header>
+<header><div class="wrap"><div class="brand"><img class="badge" id="badge" alt="" src="../logo.png"><div><h1>Pak Afghan - Staff Orders</h1><small id="who">Version 1.9.2</small></div></div><button id="logout" hidden>Log out</button></div></header>
 <form id="login"><img class="big" id="big" alt="Pak Afghan logo"><h2>Staff login</h2>
 <label>Your name<input id="staffName" maxlength="40" autocomplete="name"></label>
 <label>Staff PIN<input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
@@ -168,7 +168,7 @@ legend{font-weight:700;padding:0 0 4px}
 
 <script>
 window.onerror = function (m) { warn('Page error: ' + m); };
-var VERSION = '1.9.1';
+var VERSION = '1.9.2';
 var token = '', staff = '', orders = [], drivers = [], menu = [], area = 'orders', tab = 'Active', known = null, busy = {}, timer = null, audio = null;
 var pics = {}, editing = null, shot = null, saving = false, reading = 0, frame = 0;
 var TABS = ['Active', 'Pending', 'In Progress', 'Ready', 'Delivered', 'Cancelled'];
@@ -316,7 +316,7 @@ if (o.type !== 'Delivery' || !NEXT[o.status]) return '';
 var sl = String.fromCharCode(47);
 var text = ['*Delivery order ' + o.no + '*', o.lines.map(function (l) { return l.qty + ' x ' + l.name; }).join('\n'),
 o.payment === 'Paid' ? 'Already paid. Do not collect money.' : 'Collect from customer: ' + aed(o.total),
-'Customer: ' + o.name + '\nPhone: ' + o.phone + '\nAddress: ' + o.address,
+(named(o) ? 'Customer: ' + o.name + '\n' : '') + 'Phone: ' + o.phone + '\nAddress: ' + o.address,
 o.location ? 'Map: ' + o.location : '', o.notes ? 'Note: ' + o.notes : ''].filter(String).join('\n\n');
 return (drivers.length ? drivers : [{ name: '', phone: '' }]).map(function (d) {
 return '<a class="map" target="_blank" rel="noopener" href="https:' + sl + sl + 'wa.me' + sl + d.phone + '?text=' + encodeURIComponent(text) +
@@ -333,7 +333,7 @@ return '<article class="card"><div class="row"><span class="no">' + esc(o.no) + 
 '<div>' + esc(o.time) + ', <b>' + esc(o.type) + '</b></div><ul>' +
 o.lines.map(function (l) { return '<li><b>' + l.qty + ' x</b> ' + esc(l.name) + '</li>'; }).join('') + '</ul>' +
 (o.notes ? '<div class="note"><b>Note:</b> ' + esc(o.notes) + '</div>' : '') +
-'<div>' + esc(o.name) + '</div><a href="tel:' + esc(o.phone) + '">Call ' + esc(o.phone) + '</a>' +
+(named(o) ? '<div>' + esc(o.name) + '</div>' : '') + '<a href="tel:' + esc(o.phone) + '">Call ' + esc(o.phone) + '</a>' +
 (o.address ? '<div>' + (o.type === 'Dine In' ? 'Table: ' : 'Address: ') + esc(o.address) + '</div>' : '') +
 (o.location.indexOf('https:') === 0 ? '<a class="map" target="_blank" rel="noopener" href="' + esc(o.location) + '">Open map</a>' : '') + driverLinks(o) +
 '<div class="row"><span class="total">' + aed(o.total) + '</span><span class="tag ' + esc(o.payment) + '">' + esc(o.payment) + '</span></div>' +
@@ -348,6 +348,8 @@ o.lines.map(function (l) { return '<li><b>' + l.qty + ' x</b> ' + esc(l.name) + 
 /* Counter slip on a receipt printer. The page is as wide as the paper roll and as long as the slip. */
 var paper = 80;
 try { paper = localStorage.getItem('pakPaper') === '58' ? 58 : 80; } catch (e) {}
+/* New orders carry only a mobile number; old ones have a name too. */
+function named(o) { return o.name && o.name !== 'Customer'; }
 function slip(o) {
   function two(a, b) { return '<div class="two"><span>' + a + '</span><b>' + esc(b) + '</b></div>'; }
   function money(v) { return 'AED ' + Number(v || 0).toFixed(2); }
@@ -356,7 +358,7 @@ function slip(o) {
   var box = el('slip');
   box.innerHTML = '<h1>Pak Afghan Restaurant</h1><p>COUNTER ORDER SLIP</p><p class="big">#' + esc(o.no.split('-').pop()) + '</p><p>' + esc(o.no) + '</p><hr>' +
     two('Type', o.type.toUpperCase()) + two('Time', t[0] + ', ' + clock) + two('Staff', staff) + two('Station', 'MAIN COUNTER') +
-    (o.type === 'Dine In' && o.address ? two('Table', o.address) : '') + two('Customer', o.name) + two('Phone', o.phone) + '<hr>' +
+    (o.type === 'Dine In' && o.address ? two('Table', o.address) : '') + (named(o) ? two('Customer', o.name) : '') + two('Phone', o.phone) + '<hr>' +
     (o.type === 'Delivery' && o.address ? '<p class="txt"><b>Address:</b> ' + esc(o.address) + '</p>' : '') +
     (o.notes ? '<p class="txt"><b>Note:</b> ' + esc(o.notes) + '</p>' : '') +
     '<p class="pay">' + (o.status === 'Cancelled' ? 'CANCELLED' : o.payment === 'Paid' ? 'PAID' : 'AWAITING PAYMENT') + '</p>' +
