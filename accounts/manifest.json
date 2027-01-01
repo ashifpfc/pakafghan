@@ -1,0 +1,31 @@
+{
+ "name": "Pak Afghan Accounts",
+ "short_name": "Pak Afghan Accounts",
+ "description": "Sales, expenses, salaries and profit of Pak Afghan Restaurant",
+ "id": "/pakafghan/accounts/",
+ "start_url": "/pakafghan/accounts/",
+ "scope": "/pakafghan/accounts/",
+ "display": "standalone",
+ "background_color": "#edf3f8",
+ "theme_color": "#16307a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

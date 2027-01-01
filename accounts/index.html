@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pak Afghan Accounts</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16307a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=El+Messiri:wght@600;700&display=swap">
+<style>
+:root{--lapis:#16307a;--tile:#1b9aa3;--saffron:#f7a600;--bg:#edf3f8;--line:#cfdbe8;--text:#14203c;--soft:#51607d;--bad:#b3203a;--good:#1f7a4d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.4 "Alegreya Sans",system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:0 16px;font-weight:700}
+button:disabled{opacity:.55}:focus-visible{outline:3px solid var(--tile);outline-offset:2px}
+.main{background:var(--saffron);border-color:var(--saffron);font-weight:800}.wide{width:100%}
+header{background:var(--lapis);border-bottom:5px solid var(--tile);color:#fff}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+h1,h2,h3{font-family:"El Messiri","Alegreya Sans",serif;line-height:1.2;margin:0}h1{font-size:22px}h2{font-size:22px;color:var(--lapis)}h3{font-size:19px;color:var(--lapis)}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:54px;height:54px;border-radius:50%;background:#fff}
+header small{font-size:16px}header button{flex:none;background:none;border-color:#8fa3d8;color:#fff}
+.sheet{width:calc(100% - 32px);max-width:420px;margin:28px auto;background:#fff;border-radius:18px;padding:24px 20px}
+label{display:block;font-weight:700;margin-top:14px}
+input,select{display:block;width:100%;height:50px;margin-top:4px;padding:0 12px;border:1px solid #9fb0c6;border-radius:10px;background:#fff;font-weight:400}
+input[type=file]{height:auto;padding:10px;font-size:16px}
+.err{color:var(--bad);font-weight:700;min-height:1.4em;margin:8px 0 0}
+#areas{display:flex;gap:4px;margin:14px 0;padding:4px;background:#fff;border-radius:14px;overflow-x:auto}
+#areas button{flex:1 0 auto;border:0;background:none;padding:0 9px}
+#areas [aria-pressed=true]{background:var(--lapis);color:#fff}
+.month{display:flex;gap:8px;align-items:center;margin-bottom:14px}.month select{flex:1;margin:0;font-weight:700}.month button{min-width:48px;padding:0 10px}
+.card{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.row>:last-child{text-align:right}
+.line{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:11px 0;font-weight:400;min-height:52px;background:none}
+.line:first-of-type{border-top:0}.line b{font-size:19px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.soft{color:var(--soft)}.bad{color:var(--bad)}.good{color:var(--good)}
+.tag{display:inline-block;font-weight:700;padding:1px 10px;border-radius:8px;background:var(--bad);color:#fff;font-size:16px}
+.big{background:var(--lapis);color:#fff;border-radius:16px;padding:18px;margin-bottom:12px}.big b{display:block;font-size:44px;line-height:1.1;font-variant-numeric:tabular-nums}.big.loss{background:var(--bad)}
+.note{background:#fff0cc;border-radius:12px;padding:12px 14px;margin-bottom:12px}.note ul{margin:4px 0 0;padding-left:20px}.note button{margin-top:10px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 4px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}tr.sum td{font-weight:800;background:#f1f5fa}tr.head td{font-weight:800;color:var(--lapis);border-top:0;padding-top:16px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.acts button{flex:1 1 140px}
+.bar{display:block;height:7px;border-radius:4px;background:var(--tile);margin-top:4px}.bar.p{background:var(--saffron)}.bar.l{background:var(--bad)}
+dialog{border:0;border-radius:18px;padding:20px 18px;width:min(540px,100vw - 16px);max-height:94vh;color:var(--text)}dialog::backdrop{background:rgba(9,18,48,.65)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;align-items:end}.two .full{grid-column:1/-1}
+.calc{background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:14px}.del{color:var(--bad);border-color:var(--bad)}
+#photoView{width:100%;border-radius:10px;margin-top:12px}#say{position:fixed;left:16px;right:16px;bottom:18px;max-width:500px;margin:auto;background:#14203c;color:#fff;border-radius:12px;padding:14px 16px;text-align:center;font-weight:700;z-index:9}
+#busy{text-align:center;padding:30px 0}
+@media print{header,#areas,.month,.acts,.note,#say{display:none!important}body{background:#fff}.card,.big{break-inside:avoid;padding:8px 0;border-radius:0}.big,.big.loss{background:#fff;color:#000}details>*{display:block}#printHead{display:block!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><img src="../logo.png" alt=""><div><h1>Pak Afghan Accounts</h1><small id="who">Version 1.0.0</small></div></div><button id="out" hidden>Log out</button></div></header>
+<form id="login" class="sheet" hidden><h2>Log in</h2>
+<label>Your name<input id="lName" autocomplete="name" maxlength="40"></label><label>PIN<input id="lPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></label>
+<p class="err" id="lErr" role="alert"></p><button class="main wide">Log in</button><button type="button" class="wide" id="toSetup" style="margin-top:10px">Set or reset the PINs</button></form>
+<form id="setup" class="sheet" hidden><h2>Set the PINs</h2><p>Open the accounts sheet, go to the Settings tab, and copy the set-up code near the bottom of the list.</p>
+<label>Set-up code<input id="sCode" autocomplete="off" maxlength="12"></label><label>Management PIN, 6 to 12 digits<input id="sMan" type="password" inputmode="numeric" autocomplete="new-password" maxlength="12"></label><label>Cashier PIN, 6 to 12 digits<input id="sCash" type="password" inputmode="numeric" autocomplete="new-password" maxlength="12"></label>
+<p class="soft">Management sees everything. The cashier sees only sales and expenses of the last 7 days.</p>
+<p class="err" id="sErr" role="alert"></p><button class="main wide">Save the PINs</button><button type="button" class="wide" id="toLogin" style="margin-top:10px">Back to log in</button></form>
+<div id="app" class="wrap" hidden><div id="areas"></div><div class="month" id="monthRow"><button id="prev" aria-label="Month before">&lsaquo;</button><select id="month" aria-label="Month"></select><button id="next" aria-label="Month after">&rsaquo;</button></div><h2 id="printHead" style="display:none"></h2><main id="view"></main></div>
+<p id="busy" role="status">Opening...</p>
+<dialog id="dlg"><form id="form" novalidate></form></dialog>
+<div id="say" role="status" hidden></div>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbzNPynotT7f-vSbNV81tq7BvcYz8QmiXMMGJsk2vxJ0O9ykiBzC1OVfPEJYXPfOAvmL/exec', V = '1.0.0';
+var me = null, D = null, area = '', month = '', F = null, sayTimer;
+function el(i) { return document.getElementById(i); }
+function h(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function n(v) { return Number(v) || 0; }
+function m(v, d) { v = n(v); var s = Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); return (v < 0 && /[1-9]/.test(s) ? '-' : '') + s; }
+function m2(v) { return m(v, Math.round(n(v) * 100) % 100 ? 2 : 0); }
+function pc(v) { return (n(v) * 100).toFixed(1) + '%'; }
+var MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function dd(s) { return s ? Number(s.slice(8)) + ' ' + MN[Number(s.slice(5, 7)) - 1] : ''; }
+function mm(s) { return MN[Number(s.slice(5, 7)) - 1] + ' ' + s.slice(0, 4); }
+function days(s) { return new Date(Date.UTC(Number(s.slice(0, 4)), Number(s.slice(5, 7)), 0)).getUTCDate(); }
+function sum(a, f) { return a.reduce(function (t, r) { return t + n(f(r)); }, 0); }
+function say(t) { el('say').textContent = t; el('say').hidden = false; clearTimeout(sayTimer); sayTimer = setTimeout(function () { el('say').hidden = true; }, 4500); }
+function rid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
+
+function call(name, args, ok, bad) {
+  var done = false, t = setTimeout(function () { fin('No answer from the server. Please check the internet and try again.'); }, 45000);
+  function fin(err, v) { if (done) return; done = true; clearTimeout(t); if (err === 'LOGIN') { leave('Your login has ended. Please log in again.'); return; } if (err) { (bad || say)(err); } else ok(v); }
+  fetch(API, { method: 'POST', body: JSON.stringify({ name: name, args: args || [] }) }).then(function (r) { return r.json(); }).then(function (r) { if ('error' in r) fin(String(r.error).replace(/^(Error: )+/, '')); else fin(null, r.ok); }, function () { fin('Could not reach the server. Please check the internet.'); });
+}
+function keep(v) { try { if (v) localStorage.setItem('pakAccounts', JSON.stringify(v)); else localStorage.removeItem('pakAccounts'); } catch (e) {} }
+function kept() { try { return JSON.parse(localStorage.getItem('pakAccounts')); } catch (e) { return null; } }
+function show(id) { ['login', 'setup', 'app', 'busy'].forEach(function (x) { el(x).hidden = x !== id; }); el('out').hidden = id !== 'app'; }
+function leave(msg) { me = null; D = null; keep(null); if (el('dlg').open) el('dlg').close(); el('view').innerHTML = ''; el('form').innerHTML = ''; el('who').textContent = 'Version ' + V; show('login'); el('lErr').textContent = msg || ''; }
+
+el('login').onsubmit = function (e) {
+  e.preventDefault(); var b = this.querySelector('.main'); b.disabled = true; el('lErr').textContent = '';
+  call('login', [el('lName').value, el('lPin').value], function (r) { b.disabled = false; el('lPin').value = ''; me = r; keep(r); area = ''; month = ''; refresh(); }, function (x) { b.disabled = false; el('lErr').textContent = x; });
+};
+el('setup').onsubmit = function (e) {
+  e.preventDefault(); var b = this.querySelector('.main'); b.disabled = true; el('sErr').textContent = '';
+  call('setup', [el('sCode').value, el('sMan').value, el('sCash').value], function () { b.disabled = false; el('setup').reset(); show('login'); say('PINs saved. Please log in.'); }, function (x) { b.disabled = false; el('sErr').textContent = x; });
+};
+el('toSetup').onclick = function () { show('setup'); }; el('toLogin').onclick = function () { show('login'); };
+el('out').onclick = function () { call('logout', [me.token], function () {}, function () {}); leave(''); };
+
+var AREAS = { result: 'Result', sales: 'Sales', expenses: 'Expenses', salaries: 'Salaries', more: 'More' };
+function refresh(msg) {
+  if (!D) show('busy'); el('busy').textContent = 'Opening...';
+  call('load', [me.token, month], function (d) { D = d; if (d.month) month = d.month; draw(); if (msg) say(msg); }, function (x) { if (D) say(x); else { el('busy').innerHTML = h(x) + '<br><br><button id="again">Try again</button>'; el('again').onclick = function () { refresh(); }; } });
+}
+function draw() {
+  var boss = D.role === 'manager', list = boss ? Object.keys(AREAS) : ['sales', 'expenses'];
+  if (list.indexOf(area) < 0) area = list[0];
+  show('app'); el('who').textContent = D.name + (boss ? ' (management)' : ' (cashier)') + ', version ' + V;
+  el('areas').innerHTML = list.map(function (a) { return '<button data-area="' + a + '" aria-pressed="' + (a === area) + '">' + (a === 'sales' && !boss ? 'Day closing' : AREAS[a]) + '</button>'; }).join('');
+  el('monthRow').hidden = !boss || area === 'more';
+  if (boss) { el('month').innerHTML = D.stock.map(function (s) { return '<option value="' + s.month + '"' + (s.month === month ? ' selected' : '') + '>' + mm(s.month) + '</option>'; }).join(''); el('prev').disabled = month === D.stock[0].month; el('next').disabled = month === D.stock[11].month; }
+  el('view').innerHTML = (boss && D.examples ? '<div class="note"><b>These are example figures, not real ones.</b><br>Look around first. Before real work starts, remove them.<br><button data-do="clear">Remove the example figures</button></div>' : '') + VIEW[area]();
+  el('printHead').textContent = 'Pak Afghan Restaurant: profit and loss, ' + (boss ? mm(month) : '');
+}
+el('areas').onclick = function (e) { var b = e.target.closest('[data-area]'); if (b) { area = b.dataset.area; draw(); scrollTo(0, 0); } };
+function go(x) { month = x; el('month').disabled = el('prev').disabled = el('next').disabled = true; call('load', [me.token, month], function (d) { D = d; month = d.month; el('month').disabled = false; draw(); }, function (x) { el('month').disabled = false; draw(); say(x); }); }
+el('month').onchange = function () { go(this.value); };
+function step(k) { var i = D.stock.map(function (s) { return s.month; }).indexOf(month) + k; if (D.stock[i]) go(D.stock[i].month); }
+el('prev').onclick = function () { step(-1); }; el('next').onclick = function () { step(1); };
+
+function find(label) { return D.result.filter(function (r) { return String(r[0]).indexOf(label) === 0; })[0] || []; }
+function salesTotal(r) { return n(r.cash) + n(r.card) + n(r.app); }
+function diff(r) { return r.counted === '' ? null : n(r.counted) + n(r.paidOut) - n(r.cash); }
+function payCost(r) { return n(r.basic) + n(r.allowance) + n(r.overtime) - n(r.cut); }
+function rowBtn(tab, r, left, right) { return '<button class="line" data-edit="' + tab + '" data-row="' + r.row + '"><span class="row"><span>' + left + '</span><span class="num">' + right + '</span></span></button>'; }
+
+var VIEW = {
+  result: function () {
+    var c = D.stock.map(function (s) { return s.month; }).indexOf(month) + 1, g = function (l) { return n(find(l)[c]); };
+    var net = g('Sales without VAT'), food = g('Total food cost'), staff = g('Total staff cost'), run = g('Total running cost'), profit = g('Net profit or loss');
+    var nd = D.sales.length, dm = days(month), cur = month === D.today.slice(0, 7), past = cur ? Number(D.today.slice(8)) : month < D.today ? dm : 0;
+    var avg = nd ? sum(D.sales, salesTotal) / nd : 0, fp = net ? food / net : 0, sp = net ? staff / net : 0, need = net && fp < 1 ? (staff + run) / (1 - fp) * (1 + D.vat) / dm : 0;
+    var active = D.staff.filter(function (p) { return p.joined.slice(0, 7) <= month && (!p.left || p.left.slice(0, 7) >= month); }).length, todo = [];
+    if (past > nd) todo.push('Sales are entered for ' + nd + ' of ' + past + ' days.');
+    if (active > D.salaries.length) todo.push('Salaries are missing for ' + (active - D.salaries.length) + ' of ' + active + ' people, so the cost looks too low.');
+    if (past === dm && D.stock[c - 1].end === '') todo.push('Food stock at month end is not counted.');
+    if (!D.yearly.length) todo.push('Rent and other yearly costs are not entered.');
+    if (Math.abs(g('Check:')) > 0.01) todo.push('AED ' + m(g('Check:')) + ' of expenses have a wrong cost type and are not counted.');
+    if (cur) todo.push('The month is not over. Full month rent is counted from the first day.');
+    var o = '<div class="big' + (profit < 0 ? ' loss' : '') + '">' + (profit < 0 ? 'Loss' : 'Profit') + ' in ' + mm(month) + '<b>AED ' + m(Math.abs(profit)) + '</b>' + (net ? pc(Math.abs(profit) / net) + ' of sales' : 'No sales entered') + '</div>';
+    if (todo.length) o += '<div class="note"><b>To get the right result</b><ul>' + todo.map(function (t) { return '<li>' + h(t) + '</li>'; }).join('') + '</ul></div>';
+    function li(l, v, x, warn) { return '<tr><td>' + l + (x ? '<br><small class="' + (warn ? 'bad' : 'soft') + '">' + x + '</small>' : '') + '</td><td>' + v + '</td></tr>'; }
+    o += '<div class="card"><table>' + li('Sales without VAT', m(net)) + li('Food cost', m(food), net ? pc(fp) + ' of sales' + (fp > D.foodMax ? ', above the ' + pc(D.foodMax) + ' target' : '') : '', fp > D.foodMax) + li('Staff cost', m(staff), net ? pc(sp) + ' of sales' + (sp > D.staffMax ? ', above the ' + pc(D.staffMax) + ' target' : '') : '', sp > D.staffMax) + li('Running cost', m(run), net ? pc(run / net) + ' of sales' : '') + '</table></div>';
+    var cash = sum(D.sales, function (r) { return diff(r) || 0; });
+    o += '<div class="card"><h3>Day to day</h3><table>' + li('Average sales per day, with VAT', m(avg)) + li('Sales needed per day for no loss', need ? m(need) : '-') + li('Cash difference this month', '<span class="' + (cash ? 'bad' : '') + '">' + m2(cash) + '</span>') + li('Supplier bills not paid', m(sum(D.unpaid, function (r) { return r.amount; })), D.unpaid.length + (D.unpaid.length === 1 ? ' bill' : ' bills') + ', all months') + li('Salaries not paid', m(sum(D.unpaidSalaries, function (r) { return payCost(r) - n(r.advance); })), D.unpaidSalaries.length + (D.unpaidSalaries.length === 1 ? ' person' : ' people') + ', all months') + li('Estimated VAT to pay', m(g('Estimated VAT')), 'To be confirmed by the accountant') + '</table></div>';
+    o += '<details class="card"><summary><b>All lines for ' + mm(month) + '</b></summary><table><tr><th></th><th>' + mm(month).slice(0, 3) + '</th><th>Year</th></tr>' + D.result.filter(function (r) { return String(r[0]).indexOf('Check:') !== 0; }).map(function (r) {
+      if (r[1] === '') return '<tr class="head"><td colspan="3">' + h(r[0]) + '</td></tr>';
+      var f = /%/.test(r[0]) ? pc : m, s = /^(Total|Gross|Net profit or|Sales without)/.test(r[0]);
+      return '<tr' + (s ? ' class="sum"' : '') + '><td>' + h(r[0]) + '</td><td>' + f(r[c]) + '</td><td>' + f(r[13]) + '</td></tr>';
+    }).join('') + '</table></details>';
+    var sl = find('Sales without VAT'), pr = find('Net profit or loss'), top = Math.max.apply(null, [1].concat(sl.slice(1, 13).map(n), pr.slice(1, 13).map(function (x) { return Math.abs(n(x)); })));
+    o += '<div class="card"><h3>Month by month</h3><table><tr><th>Month</th><th>Sales</th><th>Result</th></tr>' + D.stock.map(function (s, i) { var a = n(sl[i + 1]), b = n(pr[i + 1]); if (!a && !b) return ''; return '<tr><td style="width:40%">' + mm(s.month).slice(0, 3) + '<span class="bar" style="width:' + a / top * 100 + '%"></span><span class="bar ' + (b < 0 ? 'l' : 'p') + '" style="width:' + Math.abs(b) / top * 100 + '%"></span></td><td>' + m(a) + '</td><td class="' + (b < 0 ? 'bad' : 'good') + '">' + m(b) + '</td></tr>'; }).join('') + '<tr class="sum"><td>Year</td><td>' + m(sl[13]) + '</td><td>' + m(pr[13]) + '</td></tr></table></div>';
+    return o + '<div class="acts"><button data-do="print">Print or save as PDF</button></div>';
+  },
+  sales: function () {
+    var boss = D.role === 'manager', a = D.sales.slice().sort(function (x, y) { return x.date < y.date ? 1 : -1; });
+    return '<div class="acts"><button class="main" data-new="sales">Add day closing</button></div><div class="card">' + (boss ? '<div class="row"><h3>' + mm(month) + '</h3><b class="num">AED ' + m(sum(a, salesTotal)) + '</b></div>' : '<h3>Last 7 days</h3>') + (a.map(function (r) { var d = diff(r); return rowBtn('sales', r, '<b>' + dd(r.date) + '</b><br><span class="soft">Cash ' + m2(r.cash) + ', card ' + m2(r.card) + ', apps ' + m2(r.app) + '</span>', '<b>' + m2(salesTotal(r)) + '</b><br>' + (d === null ? '<span class="soft">not counted</span>' : d ? '<span class="bad">cash ' + (d > 0 ? '+' : '') + m2(d) + '</span>' : '<span class="good">cash correct</span>')); }).join('') || '<p>No sales entered yet.</p>') + '</div>';
+  },
+  expenses: function () {
+    var boss = D.role === 'manager', a = D.expenses.slice().sort(function (x, y) { return x.date < y.date ? 1 : x.date > y.date ? -1 : y.row - x.row; }), old = boss ? D.unpaid.filter(function (r) { return r.date.slice(0, 7) !== month; }) : [];
+    function item(r) { return rowBtn('expenses', r, '<b>' + h(r.type) + '</b><br><span class="soft">' + [dd(r.date), h(r.supplier), h(r.details), r.photo ? 'photo' : ''].filter(Boolean).join(', ') + '</span>', '<b>' + m2(r.amount) + '</b>' + (r.paid === 'Not paid' ? '<br><span class="tag">Not paid</span>' : '')); }
+    return '<div class="acts"><button class="main" data-new="expenses">Add expense</button></div>' + (old.length ? '<div class="card"><h3>Not paid, from other months</h3>' + old.map(item).join('') + '</div>' : '') + '<div class="card">' + (boss ? '<div class="row"><h3>' + mm(month) + '</h3><b class="num">AED ' + m(sum(a, function (r) { return r.amount; })) + '</b></div>' : '<h3>Last 7 days</h3>') + (a.map(item).join('') || '<p>No expenses entered yet.</p>') + '</div>';
+  },
+  salaries: function () {
+    var a = D.salaries;
+    return '<div class="acts"><button class="main" data-do="make">' + (a.length ? 'Add missing staff to the list' : 'Make the salary list') + '</button></div><div class="card"><div class="row"><h3>' + mm(month) + '</h3><b class="num">To pay AED ' + m(sum(a, function (r) { return r.paid === 'Paid' ? 0 : payCost(r) - n(r.advance); })) + '</b></div>' + (a.map(function (r) {
+      var x = [['overtime', '+'], ['cut', '-'], ['advance', '-']].filter(function (k) { return n(r[k[0]]); }).map(function (k) { return (k[0] === 'cut' ? 'absence' : k[0]) + ' ' + k[1] + m2(r[k[0]]); });
+      return rowBtn('salaries', r, '<b>' + h(r.name) + '</b><br><span class="soft">Salary ' + m2(n(r.basic) + n(r.allowance)) + (x.length ? ', ' + x.join(', ') : '') + (r.note ? '<br>' + h(r.note) : '') + '</span>', '<b>' + m2(payCost(r) - n(r.advance)) + '</b><br>' + (r.paid === 'Paid' ? '<span class="good">Paid</span>' : '<span class="tag">Not paid</span>'));
+    }).join('') || '<p>No salary list for this month yet. The list is made from the staff list under More.</p>') + '</div>';
+  },
+  more: function () {
+    return '<div class="card"><div class="row"><h3>Staff</h3></div>' + D.staff.map(function (p) { return rowBtn('staff', p, '<b>' + h(p.name) + '</b><br><span class="soft">' + h(p.work) + (p.left ? ', left ' + dd(p.left) + ' ' + p.left.slice(0, 4) : '') + '</span>', '<b>' + m2(n(p.basic) + n(p.allowance)) + '</b>'); }).join('') + '<button class="wide" data-new="staff">Add a person</button></div>' +
+      '<div class="card"><h3>Yearly costs</h3><p class="soft">Rent, licence, equipment. Each month gets its share.</p>' + D.yearly.map(function (y) { return rowBtn('yearly', y, '<b>' + h(y.item) + '</b><br><span class="soft">AED ' + m2(y.amount) + ' for ' + y.months + ' months from ' + mm(y.first) + '</span>', '<b>' + m2(n(y.amount) / n(y.months)) + '</b><br><span class="soft">per month</span>'); }).join('') + '<button class="wide" data-new="yearly">Add a yearly cost</button></div>' +
+      '<div class="card"><h3>Food stock at month end</h3><p class="soft">Value of the food left on the last day. If it is not counted, it is taken as unchanged.</p>' + D.stock.filter(function (s) { return s.month <= D.today.slice(0, 7); }).map(function (s) { return '<button class="line" data-stock="' + s.month + '"><span class="row"><span><b>' + mm(s.month) + '</b></span><span class="num">' + (s.end === '' ? '<span class="soft">not counted</span>' : '<b>' + m2(s.end) + '</b>') + '</span></span></button>'; }).join('') + '</div>';
+  }
+};
+
+/* ---------- Forms ---------- */
+var FORMS = {
+  sales: { add: 'Add day closing', edit: 'Day closing', f: [['date', 'Date', 'date'], ['_order', '', 'html'], ['cash', 'Cash sales', 'num'], ['card', 'Card sales', 'num'], ['app', 'Delivery app sales, before commission', 'num', 1], ['paidOut', 'Cash paid out of the drawer', 'num', 1], ['counted', 'Cash counted, without opening cash', 'num', 1], ['note', 'Note', 'text', 1]] },
+  expenses: { add: 'Add expense', edit: 'Expense', f: [['type', 'Cost type', 'type', 1], ['date', 'Bill date', 'date'], ['amount', 'Amount with VAT', 'num'], ['hasVat', 'VAT on the bill', ['No VAT', 'VAT 5% included', 'Other amount'], 1], ['vat', 'VAT amount', 'num'], ['supplier', 'Supplier', 'text', 1], ['details', 'Details', 'text', 1], ['how', 'Paid by', ['Cash', 'Card', 'Bank', 'Credit']], ['paid', 'Paid?', ['Paid', 'Not paid']], ['bill', 'Bill number', 'text'], ['note', 'Note', 'text'], ['_photo', '', 'html']] },
+  salaries: { edit: 'Salary', f: [['basic', 'Basic salary', 'num'], ['allowance', 'Allowance', 'num'], ['overtime', 'Overtime', 'num'], ['cut', 'Cut for absence', 'num'], ['advance', 'Advance already paid', 'num'], ['paid', 'Paid?', ['Paid', 'Not paid']], ['note', 'Note', 'text', 1]] },
+  staff: { add: 'Add a person', edit: 'Staff', f: [['name', 'Name', 'text', 1], ['work', 'Work', 'text', 1], ['joined', 'Joined', 'date'], ['left', 'Last day, if left', 'date'], ['basic', 'Basic salary', 'num'], ['allowance', 'Allowance', 'num'], ['visa', 'Visa and ID, per year', 'num'], ['insurance', 'Insurance, per year', 'num'], ['ticket', 'Air ticket, per year', 'num']] },
+  yearly: { add: 'Add a yearly cost', edit: 'Yearly cost', f: [['item', 'Item', 'text', 1], ['type', 'Cost type', 'type', 1], ['amount', 'Amount without VAT', 'num'], ['months', 'Months covered', 'num'], ['first', 'First month', 'month', 1], ['note', 'Note', 'text', 1]] },
+  stock: { edit: 'Food stock', f: [['start', 'Stock at the start of the year', 'num', 1], ['end', 'Stock counted at month end', 'num', 1]] }
+};
+function openForm(tab, r) {
+  var c = FORMS[tab], isNew = !r, v = {}, k; for (k in r || {}) v[k] = r[k];
+  if (isNew) { v = { date: D.role === 'manager' && month !== D.today.slice(0, 7) ? '' : D.today, how: 'Cash', paid: 'Paid', hasVat: 'No VAT', months: 12, first: D.year + '-01' }; }
+  else if (tab === 'expenses') v.hasVat = !n(v.vat) ? 'No VAT' : Math.abs(n(v.vat) - vat5(v.amount)) < 0.011 ? 'VAT 5% included' : 'Other amount';
+  if (v.note === 'Example, replace') v.note = '';
+  F = { tab: tab, old: r || null, id: rid(), photo: '' };
+  var fields = c.f.filter(function (f) { return !(tab === 'stock' && f[0] === 'start' && r.month !== D.stock[0].month); });
+  el('form').innerHTML = '<h2>' + (isNew ? c.add : tab === 'salaries' ? h(r.name) + ', ' + mm(r.date) : tab === 'stock' ? 'Food stock, ' + mm(r.month) : c.edit) + '</h2><div class="two">' + fields.map(function (f) {
+    var id = 'f_' + f[0], cl = f[3] ? ' class="full"' : '';
+    if (f[2] === 'html') return '<div class="full" id="' + id + '"></div>';
+    if (f[2] === 'type') return '<label' + cl + '>' + f[1] + '<select id="' + id + '"><option value="">Choose</option>' + ['Food', 'Staff', 'Running', 'Not in profit and loss'].map(function (g) { var o = D.types.filter(function (t) { return t[1] === g; }); return o.length ? '<optgroup label="' + g + '">' + o.map(function (t) { return '<option' + (t[0] === v.type ? ' selected' : '') + '>' + h(t[0]) + '</option>'; }).join('') + '</optgroup>' : ''; }).join('') + '</select></label>';
+    if (Array.isArray(f[2])) return '<label' + cl + '>' + f[1] + '<select id="' + id + '">' + f[2].map(function (x) { return '<option' + (x === v[f[0]] ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></label>';
+    var val = v[f[0]] === undefined ? '' : v[f[0]]; if (f[2] === 'month') val = String(val).slice(0, 7);
+    return '<label' + cl + '>' + f[1] + '<input id="' + id + '" value="' + h(val) + '" ' + (f[2] === 'num' ? 'type="number" inputmode="decimal" min="0" step="any"' : f[2] === 'text' ? 'type="text" maxlength="150"' : 'type="' + f[2] + '"') + '></label>';
+  }).join('') + '</div><div class="calc" id="calc"></div><p class="err" id="fErr" role="alert"></p><div class="acts"><button class="main" id="fSave">Save</button><button type="button" id="fClose">Close</button></div>' + (!isNew && D.role === 'manager' && tab !== 'stock' ? '<button type="button" class="del wide" id="fDel">Delete</button>' : '');
+  if (tab === 'expenses') el('f__photo').innerHTML = (r && r.photo ? '<button type="button" id="seePhoto" style="margin-top:14px">See the bill photo</button><br>' : '') + '<label>' + (r && r.photo ? 'New bill photo' : 'Bill photo, if you want') + '<input type="file" accept="image/*" id="pick"></label><img id="photoView" alt="Bill photo" hidden>';
+  if (tab === 'sales') el('f__order').innerHTML = '<button type="button" class="wide" id="fromOrders" style="margin-top:14px">See this day in the order app</button><div id="orderInfo"></div>';
+  el('dlg').showModal(); el('dlg').scrollTop = 0; calc();
+}
+function vat5(a) { return Math.round(n(a) * D.vat / (1 + D.vat) * 100) / 100; }
+function val(k) { var x = el('f_' + k); return x ? x.value.trim() : ''; }
+function calc() {
+  var t = F.tab, o = '';
+  if (t === 'sales') { o = 'Total sales <b>AED ' + m2(n(val('cash')) + n(val('card')) + n(val('app'))) + '</b>'; if (val('counted') !== '') { var d = Math.round((n(val('counted')) + n(val('paidOut')) - n(val('cash'))) * 100) / 100; o += '<br>' + (d ? '<b class="bad">Cash is ' + (d < 0 ? 'short' : 'over') + ' by AED ' + m2(Math.abs(d)) + '</b>' : '<b class="good">Cash is correct</b>'); } }
+  if (t === 'expenses') { var q = val('hasVat'); el('f_vat').parentNode.hidden = q !== 'Other amount'; var x = q === 'No VAT' ? 0 : q === 'Other amount' ? n(val('vat')) : vat5(val('amount')); o = 'Cost without VAT <b>AED ' + m2(n(val('amount')) - x) + '</b>' + (x ? ', VAT ' + m2(x) : ''); }
+  if (t === 'salaries') o = 'Salary cost <b>AED ' + m2(n(val('basic')) + n(val('allowance')) + n(val('overtime')) - n(val('cut'))) + '</b><br>Money to pay <b>AED ' + m2(n(val('basic')) + n(val('allowance')) + n(val('overtime')) - n(val('cut')) - n(val('advance'))) + '</b>';
+  if (t === 'yearly') o = n(val('months')) ? 'Cost per month <b>AED ' + m2(n(val('amount')) / n(val('months'))) + '</b>' : '';
+  if (t === 'staff') o = 'Salary per month <b>AED ' + m2(n(val('basic')) + n(val('allowance'))) + '</b>';
+  el('calc').innerHTML = o; el('calc').hidden = !o;
+}
+el('form').oninput = function (e) { el('fErr').textContent = ''; if (e.target.id === 'f_how' && e.target.value === 'Credit') el('f_paid').value = 'Not paid'; if (e.target.id === 'f_date' && el('orderInfo')) el('orderInfo').innerHTML = ''; calc(); };
+el('form').onchange = function (e) { if (e.target.id === 'pick') readPhoto(e.target.files[0]); };
+function readPhoto(file) {
+  if (!file) { F.photo = ''; el('photoView').hidden = true; return; }
+  var img = new Image(), url = URL.createObjectURL(file); el('fSave').disabled = true;
+  img.onerror = function () { el('fSave').disabled = false; el('fErr').textContent = 'This photo cannot be read. Please choose another one.'; };
+  img.onload = function () {
+    var size = 1300, q = 0.7, out; URL.revokeObjectURL(url);
+    do { var s = Math.min(1, size / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); out = c.toDataURL('image/jpeg', q); size *= 0.85; q = Math.max(0.5, q - 0.05); } while (out.length > 280000);
+    F.photo = out; el('photoView').src = out; el('photoView').hidden = false; el('fSave').disabled = false;
+  }; img.src = url;
+}
+function lock(on) { [].forEach.call(el('form').querySelectorAll('button'), function (b) { b.disabled = on; }); el('fSave').textContent = on ? 'Please wait...' : 'Save'; }
+function fail(x) { lock(false); el('fErr').textContent = x; el('fErr').scrollIntoView({ block: 'nearest' }); }
+function close() { el('dlg').close(); F = null; }
+el('form').onsubmit = function (e) {
+  e.preventDefault(); var rec = {}, tab = F.tab;
+  FORMS[tab].f.forEach(function (f) { if (f[0][0] !== '_' && el('f_' + f[0])) rec[f[0]] = val(f[0]); });
+  lock(true); function ok() { close(); refresh('Saved'); }
+  if (tab === 'stock') { call('saveStock', [me.token, F.old.month, rec.end, rec.start || ''], ok, fail); return; }
+  if (tab === 'expenses') { rec.vat = rec.hasVat === 'No VAT' ? 0 : rec.hasVat === 'Other amount' ? rec.vat : vat5(rec.amount); delete rec.hasVat; if (F.photo) rec.newPhoto = F.photo; }
+  if (F.old) { rec.row = F.old.row; rec.old = F.old; }
+  call('save', [me.token, tab, rec, F.id], ok, fail);
+};
+el('dlg').addEventListener('cancel', function (e) { if (el('fSave').disabled) e.preventDefault(); });
+el('form').onclick = function (e) {
+  var id = e.target.id;
+  if (id === 'fClose') close();
+  if (id === 'fDel' && confirm('Delete this entry? It is kept only in the Log tab of the sheet.')) { lock(true); call('remove', [me.token, F.tab, F.old.row, F.old], function () { close(); refresh('Deleted'); }, fail); }
+  if (id === 'seePhoto') { e.target.disabled = true; call('getPhoto', [me.token, F.old.photo], function (d) { if (el('photoView')) { el('photoView').src = d; el('photoView').hidden = false; } }, fail); }
+  if (id === 'fromOrders') {
+    if (!val('date')) { el('fErr').textContent = 'Choose the date first.'; return; }
+    e.target.disabled = true; call('orderTotals', [me.token, val('date')], function (t) {
+      if (!el('orderInfo')) return; e.target.disabled = false; F.orders = t;
+      el('orderInfo').innerHTML = '<div class="calc"><b>Order app, ' + t.orders + ' orders</b><br>Cash ' + m2(t.cash) + ', card ' + m2(t.card) + (t.other ? '<br>Paid, but cash or card not recorded: ' + m2(t.other) : '') + (t.unpaid ? '<br><span class="bad">Not marked as paid: ' + m2(t.unpaid) + '</span>' : '') + '<br><span class="soft">Counter sales outside the order app are not here. Add them yourself.</span>' + (t.cash || t.card ? '<br><button type="button" id="useOrders" style="margin-top:8px">Put cash and card in the form</button>' : '') + '</div>';
+    }, function (x) { e.target.disabled = false; fail(x); });
+  }
+  if (id === 'useOrders') { el('f_cash').value = F.orders.cash; el('f_card').value = F.orders.card; calc(); }
+};
+el('view').onclick = function (e) {
+  var b = e.target.closest('button'); if (!b) return; var d = b.dataset;
+  if (d.new) openForm(d.new);
+  if (d.edit) { var all = D[d.edit].concat(d.edit === 'expenses' ? D.unpaid || [] : []); openForm(d.edit, all.filter(function (r) { return r.row === Number(d.row); })[0]); }
+  if (d.stock) openForm('stock', D.stock.filter(function (s) { return s.month === d.stock; })[0]);
+  if (d.do === 'print') { [].forEach.call(document.querySelectorAll('details'), function (x) { x.open = true; }); print(); }
+  if (d.do === 'make') { b.disabled = true; call('makeSalaries', [me.token, month], function (k) { refresh(k ? k + ' people added to the salary list' : 'Everyone is already in the list'); }, function (x) { b.disabled = false; say(x); }); }
+  if (d.do === 'clear' && confirm('Remove all example figures? Your own entries stay.')) { b.disabled = true; b.textContent = 'Please wait...'; call('clearExamples', [me.token], function () { refresh('Example figures removed'); }, function (x) { b.disabled = false; say(x); }); }
+};
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+document.addEventListener('visibilitychange', function () { if (!document.hidden && me && D && !el('dlg').open) refresh(); });
+me = kept(); if (me) refresh(); else call('status', [], function (s) { show(s.ready ? 'login' : 'setup'); }, function (x) { show('login'); el('lErr').textContent = x; });
+</script>
+</body>
+</html>
