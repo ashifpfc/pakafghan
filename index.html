@@ -100,7 +100,7 @@ footer a{color:#fff;font-weight:700;display:inline-block;padding:12px 20px 12px 
 <div id="notice" role="status"><div class="wrap"></div></div>
 <nav><div class="wrap"><input id="search" type="search" placeholder="Search dishes" aria-label="Search dishes"><div id="cats"></div></div></nav>
 <main id="menu" class="wrap"><p class="msg">Loading menu...</p></main>
-<footer><div class="wrap"><div id="address"></div><div id="contact"></div><div>Version 1.7.0</div></div></footer>
+<footer><div class="wrap"><div id="address"></div><div id="contact"></div><div>Version 1.7.1</div></div></footer>
 <div id="bar"><div class="wrap"><button class="main" id="openCart"><span id="barCount"></span><span id="barTotal"></span></button></div></div>
 <dialog id="cart" aria-label="Your order"><div class="dlg" id="cartBody"></div></dialog>
 
@@ -455,6 +455,32 @@ document.addEventListener('error', function (e) {
   if (e.target.tagName === 'IMG') e.target.style.visibility = 'hidden';
 }, true);
 el('search').addEventListener('input', drawMenu);
+/* The menu moves up very slowly by itself. A touch stops it; it goes on after 8 quiet seconds, and ends at the last dish. */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SPEED = 30, WAIT = 8000, next = Date.now() + 3000, at = null, last = 0, over = false;
+  function hold() { next = Date.now() + WAIT; at = null; }
+  ['touchstart', 'touchmove', 'touchend', 'pointerdown', 'wheel', 'keydown', 'input'].forEach(function (t) {
+    addEventListener(t, hold, { passive: true, capture: true });
+  });
+  /* Moved by the customer, or still gliding from the customer's own swipe. */
+  addEventListener('scroll', function () { if (at === null || Math.abs(scrollY - at) > 3) hold(); }, { passive: true });
+  el('cats').addEventListener('click', function () { over = false; });
+  function step(now) {
+    requestAnimationFrame(step);
+    var gap = Math.min(now - last, 100);
+    last = now;
+    if (!shop) { next = Date.now() + 3000; return; }
+    if (document.hidden || el('cart').open || document.activeElement === el('search')) { hold(); return; }
+    if (over || Date.now() < next) return;
+    if (at === null) at = scrollY;
+    var end = el('menu').offsetTop + el('menu').offsetHeight - innerHeight + 90;
+    if (at >= end) { over = true; return; }
+    at = Math.min(end, at + SPEED * gap / 1000);
+    scrollTo(0, at);
+  }
+  requestAnimationFrame(step);
+})();
 load();
 </script>
 </body>
