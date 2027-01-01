@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pak Afghan Staff</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16307a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pak Afghan Staff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=El+Messiri:wght@600;700&display=swap">
+<style>
+:root{--lapis:#16307a;--deep:#0e2058;--tile:#1b9aa3;--saffron:#f7a600;--bg:#edf3f8;--line:#cfdbe8;--text:#14203c;--soft:#51607d;--bad:#b3203a;--good:#1f7a4d}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.4 "Alegreya Sans",system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:0 16px;font-weight:700}
+button:disabled{opacity:.55}
+:focus-visible{outline:3px solid var(--tile);outline-offset:2px}
+.main{background:var(--saffron);border-color:var(--saffron);font-weight:800}
+header{background:var(--lapis) url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' width='64' height='64' fill='none' stroke='%2353c5cf' stroke-opacity='.3'%3E%3Cpath d='M32 8 56 32 32 56 8 32ZM15 15H49V49H15ZM0 32H8M56 32H64M32 0V8M32 56V64'/%3E%3C/svg%3E");border-bottom:5px solid var(--tile);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+h1,h2{font-family:"El Messiri","Alegreya Sans",serif;font-weight:700;line-height:1.2;margin:0}
+h1{font-size:23px}
+h2{font-size:23px;color:var(--lapis)}
+.brand{display:flex;align-items:center;gap:12px}
+.badge{flex:none;width:60px;height:60px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #fff}
+header small{font-size:16px}
+header button{flex:none;background:none;border-color:#8fa3d8;color:#fff}
+#login{width:calc(100% - 32px);max-width:420px;margin:28px auto;background:#fff;border-radius:18px;padding:24px 20px}
+#login .big{display:block;width:170px;height:170px;margin:0 auto 14px}
+label{display:block;font-weight:700;margin-top:14px}
+input{display:block;width:100%;height:50px;margin-top:4px;padding:0 14px;border:1px solid #9fb0c6;border-radius:10px;background:#fff;font-weight:400}
+#login .main,#dishForm .main{width:100%;margin-top:16px}
+.err{color:var(--bad);font-weight:700}
+#areas{display:flex;gap:4px;margin:14px 0;padding:4px;background:#fff;border-radius:14px}
+#areas button{flex:1;border:0;background:none;min-height:52px;font-size:19px}
+[aria-pressed=true],#areas [aria-pressed=true]{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px}
+.tabs button{flex:none}
+#orders{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));align-items:start;padding-bottom:32px}
+.card{background:#fff;border-radius:14px;padding:16px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.no{font-size:21px;font-weight:800}
+.tag{font-weight:700;padding:3px 12px;border-radius:8px;background:#e3eaf2;white-space:nowrap}
+.tag.Pending{background:var(--saffron)}
+.tag.Progress{background:#c9ecee}
+.tag.Ready,.tag.Paid{background:var(--good);color:#fff}
+.tag.Cancelled,.tag.Unpaid{background:var(--bad);color:#fff}
+.card ul{list-style:none;margin:10px 0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:20px}
+.card a{color:var(--lapis);font-weight:700;display:inline-block;padding:10px 0}
+.card .map{display:flex;align-items:center;justify-content:center;min-height:48px;margin:8px 0;border:1px solid var(--lapis);border-radius:10px;text-decoration:none}
+.note{background:#fff0cc;border-radius:8px;padding:8px 12px;margin:8px 0}
+.total{font-size:22px;font-weight:800}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts button{flex:1 1 130px}
+.msg{padding:32px 0;grid-column:1/-1;text-align:center}
+.foodTop{display:flex;gap:10px;margin-bottom:12px}
+.foodTop input{flex:1;min-width:0;margin:0}
+.foodTop button{flex:none}
+#foodList{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));padding:12px 0 32px}
+.dish{display:grid;grid-template-columns:72px 1fr;gap:12px;background:#fff;border-radius:14px;padding:10px;align-items:center}
+.dish img,.dish .none{width:72px;height:72px;border-radius:10px;object-fit:cover;background:#dbe6f0}
+.dish img:not([src]){visibility:hidden}
+.dish b{display:block;font-size:19px;line-height:1.2}
+.dish .acts{grid-column:1/-1;margin:0}
+.dish.off{background:#fbe9ec}
+.dish.off img{filter:grayscale(1);opacity:.6}
+.soldout{color:var(--bad);border-color:var(--bad)}
+.back{background:var(--good);border-color:var(--good);color:#fff}
+.range{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.range button,.range label{flex:1 1 140px;margin:0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;background:var(--lapis);color:#fff;border-radius:14px;padding:18px;margin:14px 0}
+.nums b{display:block;font-size:28px;line-height:1.1}
+#reportBody>h2{margin-top:18px}
+.box{overflow-x:auto;margin-bottom:14px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}
+th+th,td+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.q{font-weight:800;font-size:21px}
+.fill{display:block;height:6px;border-radius:3px;background:var(--tile);margin-top:5px}
+#alert{padding:10px 0}
+dialog{border:0;border-radius:18px;padding:20px 18px;width:min(540px,100vw - 16px);max-height:94vh;color:var(--text)}
+dialog::backdrop{background:rgba(9,18,48,.65)}
+.photo{display:flex;gap:14px;align-items:center;margin-top:14px}
+.photo img{flex:none;width:112px;height:112px;border-radius:12px;object-fit:cover;background:#dbe6f0}
+.photo>div{flex:1;min-width:0}
+.photo label{margin:0}
+#editPhoto{margin-top:8px}
+#view{display:block;width:280px;max-width:80%;margin:14px auto 0;border-radius:12px;touch-action:none;cursor:grab}
+#tools p{text-align:center;margin:6px 0 0}
+#tools label{margin-top:8px}
+#tools input{height:36px;padding:0;border:0;accent-color:var(--lapis)}
+.photo input{height:auto;padding:10px;font-size:16px}
+fieldset{border:0;margin:14px 0 0;padding:0}
+legend{font-weight:700;padding:0 0 4px}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cats label{display:flex;align-items:center;gap:10px;margin:0;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:10px}
+.cats input{width:22px;height:22px;margin:0}
+@media print{header,#areas,.range,#alert{display:none!important}body{background:#fff}}
+#install{max-width:420px;width:calc(100% - 32px);margin:0 auto 28px;text-align:center}
+#install button{width:100%;background:var(--lapis);border-color:var(--lapis);color:#fff}
+#install p{margin:0}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><img class="badge" id="badge" alt="" src="../logo.png"><div><h1>Pak Afghan - Staff Orders</h1><small id="who">Version 1.7.0</small></div></div><button id="logout" hidden>Log out</button></div></header>
+<form id="login"><img class="big" id="big" alt="Pak Afghan logo"><h2>Staff login</h2>
+<label>Your name<input id="staffName" maxlength="40" autocomplete="name"></label>
+<label>Staff PIN<input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+<p class="err" id="loginErr" role="alert"></p><button class="main" id="loginBtn">Log in</button>
+</form>
+
+<div id="install" hidden><button type="button" id="installBtn" hidden>Install this app</button><p id="installHelp"></p></div>
+
+<div id="app" class="wrap" hidden>
+<div id="areas"><button data-area="orders">Orders</button><button data-area="food">Food</button><button data-area="sales">Sales</button></div>
+<div class="err" id="alert" role="alert" hidden></div>
+<section id="ordersArea"><div class="tabs" id="tabs"></div><div id="orders"><p class="msg">Loading orders...</p></div></section>
+<section id="foodArea" hidden>
+<div class="foodTop"><input id="foodSearch" type="search" placeholder="Search dishes" aria-label="Search dishes"><button class="main" id="newDish">Add dish</button></div>
+<div id="foodCount"></div><div id="foodList"></div>
+</section>
+<section id="salesArea" hidden>
+<div class="range"><button data-move="-1">Previous day</button><button data-range="0">Today</button><button data-move="1">Next day</button><button data-range="6">Last 7 days</button><button data-range="29">Last 30 days</button>
+<label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label><button class="main" id="show">Show sales</button></div>
+<div id="reportBody"></div>
+</section>
+</div>
+
+<dialog id="dish" aria-labelledby="dishTitle"><form id="dishForm" novalidate>
+<div class="row"><h2 id="dishTitle">Add dish</h2><button type="button" id="closeDish">Close</button></div>
+<div class="photo"><img id="dishPic" alt=""><div><label id="fileLabel">Photo (optional)<input type="file" id="dishFile" accept="image/*"></label><button type="button" id="editPhoto">Edit this photo</button></div></div>
+<div id="tools" hidden><canvas id="view" width="480" height="480"></canvas><p>Drag the photo to move it.</p>
+<label>Zoom<input type="range" id="zoom" min="1" max="3" step="0.05"></label>
+<label>Light<input type="range" id="light" min="-50" max="50"></label>
+<label>Colour<input type="range" id="colour" min="-50" max="50"></label>
+<div class="acts"><button type="button" id="auto">Beautify</button><button type="button" id="turn">Turn</button><button type="button" id="resetPhoto">Reset</button></div></div>
+<label>Dish name<input id="dishName" maxlength="80"></label>
+<label>Price (AED)<input id="dishPrice" type="number" inputmode="decimal" min="0" step="0.25"></label>
+<label>Comes with (optional)<input id="dishWith" maxlength="120" placeholder="Salad, Raita, 1 Roti"></label>
+<fieldset><legend>Show in</legend><div class="cats" id="dishCats"></div></fieldset>
+<p class="err" id="dishErr" role="alert"></p><button class="main" id="saveDish">Save dish</button>
+</form></dialog>
+
+<script>
+window.onerror = function (m) { warn('Page error: ' + m); };
+var VERSION = '1.7.0';
+var token = '', staff = '', orders = [], drivers = [], menu = [], area = 'orders', tab = 'Active', known = null, busy = {}, timer = null, audio = null;
+var pics = {}, editing = null, shot = null, saving = false, reading = 0, frame = 0;
+var TABS = ['Active', 'Pending', 'In Progress', 'Ready', 'Delivered', 'Cancelled'];
+var NEXT = { 'Pending': ['In Progress', 'Start cooking'], 'In Progress': ['Ready', 'Mark ready'], 'Ready': ['Delivered', 'Mark delivered'] };
+var CATS = ['Special Dishes', 'Breakfast', 'Lunch', 'Dinner'];
+
+function el(id) { return document.getElementById(id); }
+el('big').src = el('badge').src;
+function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+function aed(v) { return 'AED ' + (v % 1 ? v.toFixed(2) : v); }
+function warn(m) { var a = el('alert'); a.textContent = m; a.hidden = !m; }
+
+/* Orders and menu live in the restaurant's sheet; this page talks to it here. */
+var API = 'https://script.google.com/macros/s/AKfycbwCWTuqnaxx9V8DtbJlILuzU5W5sCa19JWcleEHuJNmYLtoFsvXajYx6hFyu_k1LapI2A/exec';
+function call(name, args, ok, fail) {
+  var done = false;
+  function end(fn, v) { if (!done) { done = true; clearTimeout(wait); fn(v); } }
+  function bad(m) {
+    if (m.indexOf('SESSION_EXPIRED') < 0) { fail(m); return; }
+    /* An answer that arrives after a new login must not end that login. */
+    if (args[0] === token) logout('Your login has ended. Please log in again.');
+  }
+  var wait = setTimeout(function () { end(fail, 'No answer from the server. Please check the internet.'); }, 30000);
+  fetch(API, { method: 'POST', body: JSON.stringify({ name: name, args: args }) })
+    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if ('error' in r) end(bad, String(r.error).replace(/^(Error: )+/, ''));
+      else end(ok, r.ok);
+    }, function () { end(fail, 'Could not reach the server. Please check the internet.'); });
+}
+
+/* The login is kept on this phone, so closing the app does not ask for the PIN each time. */
+function keep(v) { try { if (v) localStorage.setItem('pakStaff', JSON.stringify(v)); else localStorage.removeItem('pakStaff'); } catch (e) {} }
+function kept() { try { return JSON.parse(localStorage.getItem('pakStaff')); } catch (e) { return null; } }
+
+function logout(message) {
+clearInterval(timer);
+keep(null);
+token = ''; known = null; orders = []; busy = {}; saving = false;
+if (el('dish').open) el('dish').close();
+el('app').hidden = true; el('logout').hidden = true; el('login').hidden = false; showInstall();
+el('pin').value = '';
+el('who').textContent = 'Version ' + VERSION;
+el('loginErr').textContent = message || '';
+}
+
+function login() {
+el('loginBtn').disabled = true;
+el('loginErr').textContent = '';
+call('staffLogin', [el('staffName').value, el('pin').value], function (r) {
+el('loginBtn').disabled = false;
+keep({ token: r.token, name: r.name });
+start(r.token, r.name);
+}, function (m) {
+el('loginBtn').disabled = false;
+el('loginErr').textContent = m;
+});
+}
+
+function start(newToken, name) {
+  token = newToken; staff = name;
+  el('login').hidden = true; el('app').hidden = false; el('logout').hidden = false;
+  el('who').textContent = staff + ', version ' + VERSION;
+  showInstall();
+  draw();
+  refresh();
+  clearInterval(timer);
+  timer = setInterval(refresh, 20000);
+}
+
+/* Phones allow sound only after a tap, so the alert sound is prepared at each tap. */
+document.addEventListener('click', function () {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state !== 'running') audio.resume();
+  } catch (e) {}
+}, true);
+
+/* Coming back to the app shows the newest orders at once. */
+document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+
+var offer = null;
+function showInstall() {
+  var app = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  var apple = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  el('install').hidden = !!(app || token);
+  el('installBtn').hidden = !offer;
+  el('installHelp').textContent = offer ? '' : apple ? 'To install: open this page in Safari, tap Share, then Add to Home Screen.' :
+    'To install: open this page in Chrome, tap the three dots, then Install app or Add to Home screen.';
+}
+addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); offer = e; showInstall(); });
+addEventListener('appinstalled', function () { offer = null; el('install').hidden = true; });
+el('installBtn').addEventListener('click', function () {
+  if (!offer) return;
+  offer.prompt();
+  offer = null;
+  showInstall();
+});
+
+function beep() {
+if (!audio) return;
+[0, 0.35, 0.7].forEach(function (t) {
+var o = audio.createOscillator(), g = audio.createGain();
+o.frequency.value = 880; g.gain.value = 0.3;
+o.connect(g); g.connect(audio.destination);
+o.start(audio.currentTime + t); o.stop(audio.currentTime + t + 0.2);
+});
+}
+
+function refresh() {
+if (!token) return;
+var mine = token;
+call('getOrders', [token], function (data) {
+if (mine !== token) return;
+var list = data.orders, ids = {};
+drivers = data.drivers;
+/* While a change is being saved, the older list from the server must not undo it on screen. */
+if (!Object.keys(busy).length) { menu = data.menu; orders = list; }
+list.forEach(function (o) { ids[o.no] = 1; });
+if (known && list.some(function (o) { return !known[o.no]; })) beep();
+known = ids;
+warn('');
+draw();
+}, warn);
+}
+
+function inTab(o, t) { return t === 'Active' ? !!NEXT[o.status] : o.status === t; }
+
+function draw() {
+document.querySelectorAll('[data-area]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.area === area); });
+['orders', 'food', 'sales'].forEach(function (a) { el(a + 'Area').hidden = a !== area; });
+if (area === 'food') drawFood();
+if (area !== 'orders') return;
+el('tabs').innerHTML = TABS.map(function (t) {
+var n = orders.filter(function (o) { return inTab(o, t); }).length;
+return '<button data-tab="' + t + '" aria-pressed="' + (t === tab) + '">' + t + ' (' + n + ')</button>';
+}).join('');
+if (!known) return;
+el('orders').innerHTML = orders.filter(function (o) { return inTab(o, tab); }).map(card).join('') ||
+'<p class="msg">No orders here now. New orders appear by themselves.</p>';
+}
+
+function driverLinks(o) {
+if (o.type !== 'Delivery' || !NEXT[o.status]) return '';
+var sl = String.fromCharCode(47);
+var text = ['*Delivery order ' + o.no + '*', o.lines.map(function (l) { return l.qty + ' x ' + l.name; }).join('\n'),
+o.payment === 'Paid' ? 'Already paid. Do not collect money.' : 'Collect from customer: ' + aed(o.total),
+'Customer: ' + o.name + '\nPhone: ' + o.phone + '\nAddress: ' + o.address,
+o.location ? 'Map: ' + o.location : '', o.notes ? 'Note: ' + o.notes : ''].filter(String).join('\n\n');
+return (drivers.length ? drivers : [{ name: '', phone: '' }]).map(function (d) {
+return '<a class="map" target="_blank" rel="noopener" href="https:' + sl + sl + 'wa.me' + sl + d.phone + '?text=' + encodeURIComponent(text) +
+'">WhatsApp to ' + esc(d.name || 'delivery') + '</a>';
+}).join('');
+}
+
+function card(o) {
+var off = busy[o.no] ? ' disabled' : '', next = NEXT[o.status], paid = o.payment === 'Paid';
+function act(field, value, text, cls) {
+return '<button class="' + (cls || '') + '" data-no="' + esc(o.no) + '" data-field="' + field + '" data-value="' + value + '"' + off + '>' + text + '</button>';
+}
+return '<article class="card"><div class="row"><span class="no">' + esc(o.no) + '</span><span class="tag ' + esc(o.status) + '">' + esc(o.status) + '</span></div>' +
+'<div>' + esc(o.time) + ', <b>' + esc(o.type) + '</b></div><ul>' +
+o.lines.map(function (l) { return '<li><b>' + l.qty + ' x</b> ' + esc(l.name) + '</li>'; }).join('') + '</ul>' +
+(o.notes ? '<div class="note"><b>Note:</b> ' + esc(o.notes) + '</div>' : '') +
+'<div>' + esc(o.name) + '</div><a href="tel:' + esc(o.phone) + '">Call ' + esc(o.phone) + '</a>' +
+(o.address ? '<div>' + (o.type === 'Dine In' ? 'Table: ' : 'Address: ') + esc(o.address) + '</div>' : '') +
+(o.location.indexOf('https:') === 0 ? '<a class="map" target="_blank" rel="noopener" href="' + esc(o.location) + '">Open map</a>' : '') + driverLinks(o) +
+'<div class="row"><span class="total">' + aed(o.total) + '</span><span class="tag ' + esc(o.payment) + '">' + esc(o.payment) + '</span></div>' +
+(o.fee ? '<div>Includes delivery fee ' + aed(o.fee) + '</div>' : '') +
+'<div class="acts">' + (next ? act('Status', next[0], next[1], 'main') : '') +
+(o.status === 'Cancelled' ? '' : act('Payment', paid ? 'Unpaid' : 'Paid', paid ? 'Set as unpaid' : 'Mark paid')) +
+(next ? act('Status', 'Cancelled', 'Cancel order') : act('Status', 'Pending', 'Reopen')) + '</div></article>';
+}
+
+function update(no, field, value) {
+if (value === 'Cancelled' && !confirm('Cancel order ' + no + '?')) return;
+busy[no] = 1;
+draw();
+call('updateOrder', [token, no, field, value], function () {
+delete busy[no];
+orders.forEach(function (o) { if (o.no === no) o[field.toLowerCase()] = value; });
+warn('');
+draw();
+}, function (m) {
+delete busy[no];
+draw();
+warn(m);
+});
+}
+
+function drawFood() {
+var q = el('foodSearch').value.trim().toLowerCase();
+var out = menu.filter(function (i) { return !i.available; }), on = menu.filter(function (i) { return i.available; });
+el('foodCount').textContent = !known ? 'Loading dishes...' : out.length ? out.length + ' sold out, ' + on.length + ' available' : 'All ' + on.length + ' dishes are available';
+el('foodList').innerHTML = out.concat(on).filter(function (i) { return i.name.toLowerCase().indexOf(q) >= 0; }).map(function (i) {
+var own = i.photo.indexOf('sheet:') === 0, src = own ? pics[i.photo] : i.photo, off = busy[i.id] ? ' disabled' : '';
+return '<article class="dish' + (i.available ? '' : ' off') + '">' +
+(i.photo ? '<img loading="lazy" alt=""' + (own ? ' data-pic="' + esc(i.photo) + '"' : '') + (src ? ' src="' + esc(src) + '"' : '') + '>' : '<span class="none"></span>') +
+'<div><b>' + esc(i.name) + '</b>' + aed(i.price) + (i.available ? '' : ', <span class="err">sold out</span>') + '</div><div class="acts">' +
+'<button data-stock="' + esc(i.id) + '" data-on="' + (i.available ? '' : '1') + '" class="' + (i.available ? 'soldout' : 'back') + '"' + off + '>' + (i.available ? 'Mark sold out' : 'Back in stock') + '</button>' +
+'<button data-price="' + esc(i.id) + '"' + off + '>Change price</button><button data-edit="' + esc(i.id) + '"' + off + '>Edit dish and photo</button></div></article>';
+}).join('') || (known ? '<p class="msg">No dish found.</p>' : '');
+loadPics();
+}
+
+/* Photos added by staff are kept in the sheet and loaded after the list is on screen. */
+function loadPics() {
+document.querySelectorAll('img[data-pic]:not([src])').forEach(function (img) {
+var key = img.dataset.pic;
+if (key in pics) return;
+pics[key] = '';
+call('getPhoto', [key], function (data) {
+pics[key] = data;
+if (data) document.querySelectorAll('img[data-pic="' + key + '"]').forEach(function (x) { x.src = data; });
+}, function () { delete pics[key]; });
+});
+}
+
+function stock(id, on) {
+busy[id] = 1;
+drawFood();
+call('setAvailable', [token, id, on], function () {
+delete busy[id];
+menu.forEach(function (i) { if (i.id === id) i.available = on; });
+warn('');
+draw();
+}, function (m) {
+delete busy[id];
+draw();
+warn(m);
+});
+}
+
+function openDish(i) {
+editing = i; shot = null; reading++;
+el('dishForm').reset();
+el('dishTitle').textContent = i ? 'Edit dish' : 'Add dish';
+el('dishErr').textContent = '';
+el('saveDish').disabled = false;
+el('saveDish').textContent = 'Save dish';
+el('dishName').value = i ? i.name : '';
+el('dishPrice').value = i ? i.price : '';
+el('dishWith').value = i ? i.included : '';
+var src = i && (pics[i.photo] || (i.photo.indexOf('sheet:') === 0 ? '' : i.photo));
+if (src) el('dishPic').src = src; else el('dishPic').removeAttribute('src');
+el('dishPic').hidden = false; el('tools').hidden = true;
+el('editPhoto').hidden = !(i && i.photo);
+el('fileLabel').firstChild.textContent = i && i.photo ? 'Change photo' : 'Photo (optional)';
+var all = CATS.slice();
+menu.forEach(function (m) { m.categories.forEach(function (c) { if (all.indexOf(c) < 0) all.push(c); }); });
+el('dishCats').innerHTML = all.map(function (c) {
+return '<label><input type="checkbox" value="' + esc(c) + '"' + (i && i.categories.indexOf(c) >= 0 ? ' checked' : '') + '>' + esc(c) + '</label>';
+}).join('');
+el('dish').showModal();
+}
+
+/* Opens a photo in the editor. Each address in the list is tried until one works. */
+function openPhoto(list, auto, done) {
+var mine = ++reading, img = new Image();
+el('dishErr').textContent = '';
+el('saveDish').disabled = true;
+function next() {
+if (mine !== reading) return;
+if (!list.length) {
+el('saveDish').disabled = false; el('dishFile').value = '';
+el('dishErr').textContent = 'This photo could not be opened. Please choose a JPG or PNG photo.';
+return;
+}
+img.src = list.shift();
+}
+img.crossOrigin = 'anonymous';
+img.onerror = next;
+img.onload = function () {
+if (mine !== reading) return;
+shot = { img: img, first: auto };
+resetPhoto();
+el('dishPic').hidden = true; el('editPhoto').hidden = true; el('tools').hidden = false;
+el('saveDish').disabled = false;
+if (done) done();
+};
+next();
+}
+
+function editPhoto() {
+var photo = editing.photo, own = photo.indexOf('sheet:') === 0;
+if (own && !pics[photo]) {
+var mine = ++reading;
+call('getPhoto', [photo], function (data) { if (mine !== reading) return; pics[photo] = data; openPhoto(data ? [data] : [], false); }, function (m) { el('dishErr').textContent = m; });
+return;
+}
+/* Another website may not allow its photo to be edited directly, so a public image copy service is the second try. */
+openPhoto(own ? [pics[photo]] : [photo, 'https:' + String.fromCharCode(47, 47) + 'images.weserv.nl/?w=1200&url=' + encodeURIComponent(photo)], !own);
+}
+
+function resetPhoto() {
+shot.zoom = 1; shot.x = shot.y = shot.turn = shot.light = shot.colour = 0; shot.auto = shot.first;
+el('zoom').value = 1; el('light').value = 0; el('colour').value = 0;
+paint();
+}
+
+function paint() {
+if (!frame) frame = requestAnimationFrame(function () { frame = 0; if (shot) paintNow(); });
+}
+
+function paintNow() {
+var x = el('view').getContext('2d', { willReadFrequently: true }), n = 480, i = shot.img;
+var w = shot.turn % 2 ? i.naturalHeight : i.naturalWidth, h = shot.turn % 2 ? i.naturalWidth : i.naturalHeight;
+var side = Math.min(w, h) / shot.zoom, scale = n / side;
+shot.roomX = (w - side) / 2 * scale; shot.roomY = (h - side) / 2 * scale;
+x.setTransform(1, 0, 0, 1, 0, 0);
+x.fillStyle = '#fff';
+x.fillRect(0, 0, n, n);
+x.imageSmoothingQuality = 'high';
+x.translate(n / 2 - shot.x * shot.roomX, n / 2 - shot.y * shot.roomY);
+x.rotate(shot.turn * Math.PI / 2);
+x.scale(scale, scale);
+x.drawImage(i, -i.naturalWidth / 2, -i.naturalHeight / 2);
+var data = x.getImageData(0, 0, n, n);
+improve(data.data, n);
+x.putImageData(data, 0, 0);
+el('auto').setAttribute('aria-pressed', shot.auto);
+}
+
+/* Corrects light, contrast and colour cast, then adds a little colour and sharpness. */
+function improve(p, n) {
+function limit(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function bright(k) { return 0.3 * p[k] + 0.59 * p[k + 1] + 0.11 * p[k + 2]; }
+var k, c, v, low = 0, high = 255, cast = [1, 1, 1], gamma = 1, total = n * n, count = new Array(256).fill(0);
+if (shot.auto) {
+for (k = 0; k < p.length; k += 4) count[Math.round(bright(k))]++;
+var sum = 0, mean = 0, top = [0, 0, 0], tops = 0, edge = 255;
+for (v = 0; v < 256; v++) { sum += count[v]; if (sum <= total * 0.01) low = v; if (sum <= total * 0.95) edge = v; if (sum <= total * 0.99) high = v; mean += v * count[v] / total; }
+low = Math.min(low, 45); high = Math.max(high, 165, low + 110);
+for (k = 0; k < p.length; k += 4) if (bright(k) >= edge) { tops++; for (c = 0; c < 3; c++) top[c] += p[k + c]; }
+var grey = (top[0] + top[1] + top[2]) / 3;
+if (tops) cast = top.map(function (t) { return 1 + (limit(grey / (t || 1), 0.8, 1.25) - 1) * 0.5; });
+gamma = limit(Math.log(0.5) / Math.log(limit((mean - low) / (high - low), 0.05, 0.95)), 0.7, 1.1);
+}
+gamma *= Math.pow(2, -shot.light / 50);
+var maps = cast.map(function (g) {
+var m = [];
+for (v = 0; v < 256; v++) m[v] = 255 * Math.pow(limit((v * g - low) / (high - low), 0, 1), gamma);
+return m;
+});
+var colour = (shot.auto ? 1.18 : 1) * (1 + shot.colour / 60);
+for (k = 0; k < p.length; k += 4) {
+var a = maps[0][p[k]], b = maps[1][p[k + 1]], d = maps[2][p[k + 2]], l = 0.3 * a + 0.59 * b + 0.11 * d;
+p[k] = l + (a - l) * colour; p[k + 1] = l + (b - l) * colour; p[k + 2] = l + (d - l) * colour;
+}
+if (!shot.auto) return;
+var o = new Uint8ClampedArray(p), row = n * 4;
+for (k = row + 4; k < p.length - row - 4; k++) if (k % 4 !== 3) p[k] = o[k] * 1.8 - (o[k - 4] + o[k + 4] + o[k - row] + o[k + row]) * 0.2;
+}
+
+/* The finished photo, small enough to keep in one sheet cell. */
+function photoData() {
+if (!shot) return '';
+paintNow();
+var data = '';
+[480, 400, 320, 240].some(function (size) {
+var c = document.createElement('canvas'), x = c.getContext('2d');
+c.width = c.height = size;
+x.imageSmoothingQuality = 'high';
+x.drawImage(el('view'), 0, 0, size, size);
+return [0.82, 0.7, 0.58].some(function (q) { data = c.toDataURL('image/jpeg', q); return data.length <= 48000; });
+});
+return data;
+}
+
+function saveDish() {
+if (saving || el('saveDish').disabled) return;
+var cats = [].map.call(el('dishCats').querySelectorAll('input:checked'), function (c) { return c.value; });
+var price = el('dishPrice').value;
+var err = el('dishName').value.trim().length < 2 ? 'Please enter the dish name.' :
+!(Number(price) > 0) ? 'Please enter the price.' : !cats.length ? 'Please choose where to show the dish.' : '';
+var photo = photoData();
+if (photo.length > 48000) err = 'This photo is too detailed. Please choose another photo.';
+el('dishErr').textContent = err;
+if (err) return;
+saving = true;
+el('saveDish').disabled = true;
+el('saveDish').textContent = 'Saving...';
+call('saveDish', [token, { id: editing ? editing.id : '', name: el('dishName').value, price: price, included: el('dishWith').value, categories: cats, photo: photo }], function (list) {
+saving = false;
+menu = list;
+el('dish').close();
+warn('');
+draw();
+}, function (m) {
+saving = false;
+el('saveDish').disabled = false;
+el('saveDish').textContent = 'Save dish';
+el('dishErr').textContent = m;
+});
+}
+
+function dubaiDay(back) {
+return new Date(Date.now() + 4 * 3600000 - back * 86400000).toISOString().slice(0, 10);
+}
+function nice(day) {
+return new Date(day + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+
+function report() {
+var body = el('reportBody'), from = el('from').value, to = el('to').value;
+el('show').disabled = true;
+body.innerHTML = '<p class="msg">Loading sales...</p>';
+call('getReport', [token, from, to], function (r) {
+el('show').disabled = false;
+if (from !== el('from').value || to !== el('to').value) return;
+var sold = r.items.reduce(function (t, x) { return t + x.qty; }, 0), top = r.items.length ? r.items[0].qty : 1, names = {};
+r.items.forEach(function (x) { names[x.name] = 1; });
+var none = menu.filter(function (i) { return !names[i.name]; }).map(function (i) { return esc(i.name); });
+function num(label, v) { return '<div><b>' + v + '</b>' + label + '</div>'; }
+function table(title, name, unit, list, bar) {
+return '<div class="card box"><h2>' + title + '</h2><table><tr><th>' + name + '</th><th>' + unit + '</th><th>AED</th></tr>' +
+list.map(function (x) {
+return '<tr><td>' + esc(x.name) + (bar ? '<span class="fill" style="width:' + Math.round(x.qty / top * 100) + '%"></span>' : '') +
+'</td><td class="q">' + x.qty + '</td><td>' + x.amount.toFixed(2) + '</td></tr>';
+}).join('') + '</table></div>';
+}
+body.innerHTML = '<h2>' + esc(from === to ? nice(from) : nice(from) + ' to ' + nice(to)) + '</h2>' +
+'<div class="nums">' + num('Items sold', sold) + num('Orders', r.orders) + num('Sales', aed(r.sales)) + num('Paid', aed(r.paid)) +
+num('Not paid yet', aed(r.unpaid)) + num('Cancelled orders', r.cancelled) + '</div>' +
+(r.orders ? table('What was sold', 'Dish', 'Quantity', r.items, true) + (from === to ? '' : table('Sales by day', 'Day', 'Orders', r.days)) +
+table('Order type', 'Type', 'Orders', r.types) + (none.length ? '<div class="card box"><h2>Not sold</h2><p>' + none.join(', ') + '</p></div>' : '')
+: '<p class="msg">No sales in these dates.</p>');
+}, function (m) {
+el('show').disabled = false;
+body.innerHTML = '<p class="msg err">' + esc(m) + '</p>';
+});
+}
+function period(from, to) { el('from').value = from; el('to').value = to; report(); }
+
+document.addEventListener('click', function (e) {
+var b = e.target.closest('button');
+if (!b) return;
+var d = b.dataset;
+if (d.area) {
+area = d.area;
+draw();
+if (area === 'sales') { if (el('from').value) report(); else period(dubaiDay(0), dubaiDay(0)); }
+} else if (d.tab) { tab = d.tab; draw(); }
+else if (d.no) update(d.no, d.field, d.value);
+else if (d.stock) stock(d.stock, d.on === '1');
+else if (d.edit) openDish(menu.filter(function (i) { return i.id === d.edit; })[0]);
+else if (d.price) { openDish(menu.filter(function (i) { return i.id === d.price; })[0]); el('dishPrice').focus(); el('dishPrice').select(); }
+else if (b.id === 'editPhoto') editPhoto();
+else if (b.id === 'auto') { shot.auto = !shot.auto; paint(); }
+else if (b.id === 'turn') { shot.turn = (shot.turn + 1) % 4; shot.x = shot.y = 0; paint(); }
+else if (b.id === 'resetPhoto') resetPhoto();
+else if (d.range) period(dubaiDay(Number(d.range)), dubaiDay(0));
+else if (d.move) {
+var day = new Date(Date.parse(el(d.move === '1' ? 'to' : 'from').value || dubaiDay(0)) + Number(d.move) * 86400000).toISOString().slice(0, 10);
+period(day, day);
+}
+else if (b.id === 'newDish') openDish(null);
+else if (b.id === 'closeDish') el('dish').close();
+else if (b.id === 'show') report();
+else if (b.id === 'logout') logout();
+});
+el('foodSearch').addEventListener('input', drawFood);
+el('dishFile').addEventListener('change', function () { if (!this.files[0]) return; var url = URL.createObjectURL(this.files[0]); openPhoto([url], true, function () { URL.revokeObjectURL(url); }); });
+['zoom', 'light', 'colour'].forEach(function (id) { el(id).addEventListener('input', function () { if (shot) { shot[id] = Number(this.value); paint(); } }); });
+el('view').addEventListener('pointerdown', function (e) { this.setPointerCapture(e.pointerId); });
+el('view').addEventListener('pointermove', function (e) {
+if (!shot || !this.hasPointerCapture(e.pointerId)) return;
+var k = 480 / this.clientWidth;
+function move(at, by, room) { return room < 1 ? 0 : Math.max(-1, Math.min(1, at - by * k / room)); }
+shot.x = move(shot.x, e.movementX, shot.roomX); shot.y = move(shot.y, e.movementY, shot.roomY);
+paint();
+});
+el('login').addEventListener('submit', function (e) { e.preventDefault(); login(); });
+el('dishForm').addEventListener('submit', function (e) { e.preventDefault(); saveDish(); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+var last = kept();
+if (last && last.token) start(last.token, last.name); else showInstall();
+</script>
+</body>
+</html>
