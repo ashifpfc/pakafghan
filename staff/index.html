@@ -107,25 +107,25 @@ legend{font-weight:700;padding:0 0 4px}
 #install button{width:100%;background:var(--lapis);border-color:var(--lapis);color:#fff}
 #install p{margin:0}
 #bill .pays{display:grid;gap:8px;margin:14px 0}#bill .pays label{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px;border:1px solid #9fb1c8;border-radius:10px;font-weight:700}#bill .pays input{width:22px;height:22px;margin:0}#bill .due{font-size:1.35rem;font-weight:800}#bill .main{width:100%;margin-top:14px}#bill #changeDue{font-weight:700;min-height:1.5em;margin:8px 0 0}
-#slip .two b{white-space:nowrap}#slip .two.sum{font-size:16px}#slip.w58 .two.sum{font-size:14px}#slip.w58 .t{font-size:13px}#slip .t{font-size:16px;font-weight:700}#slip .g{display:grid;grid-template-columns:1fr 9mm 14mm 16mm;column-gap:1mm}#slip .g>*{text-align:right}#slip .g>:first-child{text-align:left}#slip .g .nm{grid-column:1/-1;text-align:left;font-weight:700;margin-top:1.5mm}#slip.w58 .g{grid-template-columns:1fr 7mm 11mm 13mm}#slip .g.hd{border-bottom:2px solid #000;font-weight:700;padding-bottom:1mm}
-#slip svg{display:block;width:30mm;height:30mm;margin:1mm auto}#slip svg path{stroke:#000}#slip .set{text-align:center;font-weight:700;margin:1mm 0}
+#slip .two b{white-space:nowrap}#slip .two.sum{font-size:15px;gap:1.5mm}#slip.w58 .two.sum{font-size:14px}#slip.w58 .t{font-size:13px}#slip .t{font-size:16px;font-weight:700}#slip .g{display:grid;grid-template-columns:1fr 6mm 11mm 14mm;column-gap:1mm}#slip .g>*{text-align:right}#slip .g>:first-child{text-align:left}#slip .g .nm{font-weight:700}#slip .g:not(.hd){margin-top:.7mm}#slip .two:not(.item):not(.sum){font-size:12px;gap:1.5mm}#slip .g{font-size:12px}#slip .two.lite{font-size:10px!important;align-items:baseline;letter-spacing:-.1px}#slip .lite b{font-size:12px}#slip.w58 .g,#slip.w58 .two:not(.item):not(.sum){font-size:10.5px}#slip.w58 .g{grid-template-columns:1fr 5mm 9mm 11mm}#slip .g.hd{border-bottom:2px solid #000;font-weight:700;padding-bottom:1mm}
+#slip svg{display:block;width:20mm;height:20mm;margin:.5mm auto}#slip svg path{stroke:#000}#slip .set{text-align:center;font-weight:700;margin:1mm 0}
 #paper{margin:18px 0;color:var(--ink)}#paper select{width:auto;min-height:44px;margin-left:8px;padding:8px 12px;font:inherit;border:1px solid #9fb1c8;border-radius:10px;background:#fff}
-#slip{display:none;position:absolute;left:0;top:0;background:#fff;color:#000;font:13px/1.35 Arial,Helvetica,sans-serif;padding:2mm 3mm 4mm}
-#slip.measure{display:block;visibility:hidden}
+#slip{display:none;position:absolute;left:0;top:0;background:#fff;color:#000;font:13px/1.35 Arial,Helvetica,sans-serif;padding:1mm 3mm 1mm}
+#slip{box-sizing:border-box;width:min(100%,72mm);margin-left:clamp(0mm,(100% - 72mm)/2,4mm)!important}#slip.w58{width:min(100%,50mm);margin-left:clamp(0mm,(100% - 50mm)/2,4mm)!important}#slip .g,#slip .two,#slip .pay,#slip svg{break-inside:avoid}
 #slip h1,#slip p{margin:0;text-align:center;font-family:inherit;color:#000}
 #slip h1{font-size:17px;line-height:1.25;font-weight:700;text-transform:uppercase}
 #slip .big{font-size:30px;line-height:1.3;font-weight:700}
 #slip .two{display:flex;justify-content:space-between;gap:3mm}#slip .two b{text-align:right;overflow-wrap:anywhere}
-#slip hr{border:0;border-top:2px dashed #000;margin:2mm 0}
-#slip .pay{border:2px solid #000;font-size:16px;font-weight:700;padding:1.5mm;margin:2mm 0}
+#slip hr{border:0;border-top:2px dashed #000;margin:1mm 0}
+#slip .pay{border:2px solid #000;font-size:16px;font-weight:700;padding:.8mm;margin:1mm 0}
 #slip .item{font-size:15px;font-weight:700;margin:1mm 0}#slip .item span:last-child{white-space:nowrap}
 #slip .sum{font-size:18px;font-weight:700}#slip .txt{text-align:left;overflow-wrap:anywhere}
-#slip.w58{font-size:11px;padding:1mm 2mm 4mm}#slip.w58 h1{font-size:14px}#slip.w58 .item{font-size:12px}#slip.w58 .pay{font-size:13px}#slip.w58 .sum{font-size:15px}
-@media print{html,body{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important}body>*:not(#slip){display:none!important}#slip{display:block!important;visibility:visible!important}}
+#slip.w58{font-size:11px;padding:0 1.5mm 1mm}#slip.w58 h1{font-size:14px}#slip.w58 .item{font-size:12px}#slip.w58 .pay{font-size:13px}#slip.w58 .sum{font-size:15px}
+@media print{html,body{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important}body>*:not(#slip){display:none!important}#slip{display:block!important;position:static}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><img class="badge" id="badge" alt="" src="../logo.png"><div><h1>Pak Afghan - Staff Orders</h1><small id="who">Version 1.9.0</small></div></div><button id="logout" hidden>Log out</button></div></header>
+<header><div class="wrap"><div class="brand"><img class="badge" id="badge" alt="" src="../logo.png"><div><h1>Pak Afghan - Staff Orders</h1><small id="who">Version 1.9.1</small></div></div><button id="logout" hidden>Log out</button></div></header>
 <form id="login"><img class="big" id="big" alt="Pak Afghan logo"><h2>Staff login</h2>
 <label>Your name<input id="staffName" maxlength="40" autocomplete="name"></label>
 <label>Staff PIN<input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off"></label>
@@ -168,7 +168,7 @@ legend{font-weight:700;padding:0 0 4px}
 
 <script>
 window.onerror = function (m) { warn('Page error: ' + m); };
-var VERSION = '1.9.0';
+var VERSION = '1.9.1';
 var token = '', staff = '', orders = [], drivers = [], menu = [], area = 'orders', tab = 'Active', known = null, busy = {}, timer = null, audio = null;
 var pics = {}, editing = null, shot = null, saving = false, reading = 0, frame = 0;
 var TABS = ['Active', 'Pending', 'In Progress', 'Ready', 'Delivered', 'Cancelled'];
@@ -355,24 +355,21 @@ function slip(o) {
   var clock = h.length === 2 ? ('0' + (n % 12 || 12)).slice(-2) + ':' + h[1] + (n < 12 ? ' AM' : ' PM') : '';
   var box = el('slip');
   box.innerHTML = '<h1>Pak Afghan Restaurant</h1><p>COUNTER ORDER SLIP</p><p class="big">#' + esc(o.no.split('-').pop()) + '</p><p>' + esc(o.no) + '</p><hr>' +
-    two('Type', o.type.toUpperCase()) + two('Date', t[0]) + two('Time', clock) + two('Staff', staff) + two('Station', 'MAIN COUNTER') +
+    two('Type', o.type.toUpperCase()) + two('Time', t[0] + ', ' + clock) + two('Staff', staff) + two('Station', 'MAIN COUNTER') +
     (o.type === 'Dine In' && o.address ? two('Table', o.address) : '') + two('Customer', o.name) + two('Phone', o.phone) + '<hr>' +
     (o.type === 'Delivery' && o.address ? '<p class="txt"><b>Address:</b> ' + esc(o.address) + '</p>' : '') +
     (o.notes ? '<p class="txt"><b>Note:</b> ' + esc(o.notes) + '</p>' : '') +
     '<p class="pay">' + (o.status === 'Cancelled' ? 'CANCELLED' : o.payment === 'Paid' ? 'PAID' : 'AWAITING PAYMENT') + '</p>' +
     o.lines.map(function (l) { return '<div class="two item"><span>' + l.qty + ' x ' + esc(l.name) + '</span><span>' + money(l.qty * l.price) + '</span></div>'; }).join('') +
     (o.fee ? '<div class="two item"><span>Delivery fee</span><span>' + money(o.fee) + '</span></div>' : '') +
-    '<hr><div class="two sum"><span>TOTAL</span><span>' + money(o.total) + '</span></div><hr><p>Thank you</p>';
+    '<hr><div class="two sum"><span>TOTAL</span><span>' + money(o.total) + '</span></div>';
   sheet();
 }
-/* Prints what is in the slip box, on a page that fits it. */
+/* Prints what is in the slip box. No page length is given, so the text starts at the top of the roll
+   and the printer stops after the last line. Zero page margin also removes the browser's date and link lines. */
 function sheet() {
-  var box = el('slip');
-  box.style.width = paper + 'mm';
-  box.className = (paper === 58 ? 'w58 ' : '') + 'measure';
-  var tall = Math.max(paper + 1, Math.ceil(box.offsetHeight * 25.4 / 96) + 2);
-  box.classList.remove('measure');
-  el('page').textContent = '@page{size:' + paper + 'mm ' + tall + 'mm;margin:0}';
+  el('slip').className = paper === 58 ? 'w58' : '';
+  el('page').textContent = '@page{margin:0}';
   print();
 }
 /* Bill with VAT. The server gives the bill number once; printing again keeps the same number. */
@@ -383,7 +380,7 @@ function printBill(o, d) {
   function two(a, ar, b, cls) { return '<div class="two ' + (cls || '') + '"><span>' + a + (ar ? ' / <bdi>' + ar + '</bdi>' : '') + '</span><b>' + b + '</b></div>'; }
   function aed2(v) { return 'AED ' + money2(v); }
   function row(n, name, arabic, qty, price) {
-    return '<div class="g"><span class="nm">' + n + '. ' + esc(name) + (arabic ? ' / <bdi>' + esc(arabic) + '</bdi>' : '') + '</span><span></span><span>' + qty + '</span><span>' + money2(price) + '</span><span>' + money2(qty * price) + '</span></div>';
+    return '<div class="g"><span class="nm">' + n + '. ' + esc(name) + (arabic ? ' / <bdi>' + esc(arabic) + '</bdi>' : '') + '</span><span>' + qty + '</span><span>' + money2(price) + '</span><span>' + money2(qty * price) + '</span></div>';
   }
   var items = o.lines.map(function (l, i) { return row(i + 1, l.name, d.arabic[l.id], l.qty, l.price); });
   if (o.fee) items.push(row(items.length + 1, 'Delivery fee', 'رسوم التوصيل', 1, o.fee));
@@ -392,7 +389,7 @@ function printBill(o, d) {
     '<p class="t">' + (d.trn ? 'TAX INVOICE / <bdi>فاتورة ضريبية</bdi>' : 'BILL / <bdi>فاتورة</bdi>') + '</p><p>Invoice No / <bdi>رقم الفاتورة</bdi>: <b>' + esc(d.no) + '</b></p><p>' + esc(d.date) + '</p>' +
     '<p>Order ' + esc(o.no) + ', ' + esc(o.type.toUpperCase()) + (o.type === 'Dine In' && o.address ? ', Table ' + esc(o.address) : '') + '</p><hr>' +
     '<div class="g hd"><span>Item</span><span>Qty</span><span>Price</span><span>Amount</span></div>' + items.join('') + '<hr>' +
-    (tax ? two('Taxable Amount', 'المبلغ الخاضع للضريبة', aed2(total - tax)) + two('VAT ' + d.vat + '% (included)', 'ضريبة القيمة المضافة', aed2(tax)) : '') +
+    (tax ? two('Taxable Amount', 'المبلغ الخاضع للضريبة', aed2(total - tax), 'lite') + two('VAT ' + d.vat + '% (included)', 'ضريبة القيمة المضافة', aed2(tax), 'lite') : '') +
     two('Grand Total', 'الإجمالي', aed2(total), 'sum') + '<hr>' +
     (!d.paid ? '<p class="pay">NOT PAID / <bdi>غير مدفوع</bdi></p>' : d.method === 'Cash' ? two('Payment', 'طريقة الدفع', 'Cash / <bdi>نقداً</bdi>') + two('Cash Received', 'المبلغ المستلم', aed2(d.cash)) + two('Change', 'الباقي', aed2(d.cash - total)) :
       d.method === 'Card' ? two('Payment', 'طريقة الدفع', 'Card / <bdi>بطاقة</bdi>') : '<p class="pay">PAID / <bdi>مدفوع</bdi></p>') +
